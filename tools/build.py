@@ -100,6 +100,8 @@ document.addEventListener('click',function(ev){var a=ev.target.closest('a[href^=
 METRIKA = """<!-- Яндекс Метрика: вставить код счётчика %s после создания -->""" % METRIKA_ID
 
 def page(path, title, desc, body, schema=""):
+    R = "../" * path.count("/")
+    body = body.replace('href="/', 'href="' + R).replace('src="/', 'src="' + R)
     canon = DOMAIN + "/" + (path if path != "index.html" else "")
     doc = f"""<!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
@@ -107,11 +109,11 @@ def page(path, title, desc, body, schema=""):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canon}">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="{R}style.css">
 {schema}
 {METRIKA}
 </head><body>
-<header class="top"><div class="wrap"><a href="/"><img src="/img/logo.jpg" alt="Надёжный выбор, агентство недвижимости" width="150" height="62"></a>
+<header class="top"><div class="wrap"><a href="{R}index.html"><img src="{R}img/logo.jpg" alt="Надёжный выбор, агентство недвижимости" width="150" height="62"></a>
 <a class="phone-top" href="{PHONE_TEL}">{PHONE_TXT}</a></div></header>
 <main class="wrap">
 {body}
@@ -121,10 +123,10 @@ def page(path, title, desc, body, schema=""):
 Телефон: <a href="{PHONE_TEL}">{PHONE_TXT}</a>, звонки с 8:00 до 21:00 по Чите.</p>
 <p>{ORG}</p>
 <p>Не является официальным сайтом застройщика. Цены и сроки взяты из открытых источников и указаны с датой проверки, актуальные условия уточняйте по телефону. Информация на сайте не является публичной офертой.</p>
-<p><a href="/politika.html">Политика обработки персональных данных</a></p>
+<p><a href="{R}politika.html">Политика обработки персональных данных</a></p>
 </div></footer>
 <div class="sticky"><a class="btn" href="{PHONE_TEL}">Позвонить Виктору</a></div>
-{COOKIE_JS}
+{COOKIE_JS.replace('href="/politika.html"', 'href="' + R + 'politika.html"')}
 </body></html>
 """
     full = os.path.join(OUT, path)
