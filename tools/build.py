@@ -1,0 +1,262 @@
+#!/usr/bin/env python3
+"""Генератор статического сайта Виктора. Запуск: python3 tools/build.py ."""
+import sys, os, html
+
+OUT = sys.argv[1]
+DOMAIN = "https://novostroyki-chita.ru"   # заменить после покупки домена
+METRIKA_ID = "00000000"       # заменить на номер счётчика Метрики
+PHONE_TXT = "8 924 373-52-99"
+PHONE_TEL = "tel:+79243735299"
+CHECK = "17.12.2026"
+ORG = "ООО «Надёжный выбор», ИНН 7536174851, КПП 753601001, ОГРН 1197536001244"
+
+ZHK = [
+    dict(slug="kenon-riviera-park", name="Кенон Ривьера Парк", dev="ТрансСтройДевелопмент",
+         addr="просп. Маршала Жукова", district="Черновский район", term="2026–2028",
+         price="1-комнатные от 5,56 млн ₽ (от 27,15 м²)",
+         note="ЖК в Черновском районе, дома сдаются с 2026 по 2028 год. Спросите, какие корпуса сдаются раньше и где остались нужные планировки."),
+    dict(slug="serebryany-bor", name="Серебряный бор", dev="СЗ ДСК",
+         addr="ул. Богдана Хмельницкого", district="Ингодинский район", term="2026–2027",
+         price="студии от 5,25 млн ₽ (от 27,10 м²)",
+         note="Здесь самый низкий порог входа среди ЖК, с которыми я работаю: есть студии. Подходит, если нужна первая квартира или квартира для сдачи."),
+    dict(slug="sensaciya", name="Сенсация", dev="ГК Основа",
+         addr="4-й Амурский пер.", district="Центральный район", term="3–4 кв. 2027",
+         price="1-комнатные от 6,9 млн ₽ (от 28,65 м²)",
+         note="Центральный район, срок сдачи 2027 год. Расскажу, на каком этапе стройка сейчас и что застройщик обещает по отделке."),
+    dict(slug="romanovsky", name="Романовский", dev="Энергожилстрой",
+         addr="Романовский мкр", district="Железнодорожный район", term="2027–2028",
+         price="студии от 5,95 млн ₽ (от 34,20 м²)",
+         note="Микрорайон строится очередями, поэтому сроки у домов разные. Подберу дом под ваш срок переезда."),
+    dict(slug="panamasiti", name="Панамасити", dev="СЗ Энергожилстрой",
+         addr="ул. Шилова", district="Центральный район", term="1 кв. 2028",
+         price="1-комнатные от 8,46 млн ₽ (от 37,60 м²)",
+         note="Центральный район, ул. Шилова, сдача в 2028 году. Сравню с Романовским того же застройщика, если вы выбираете между центром и микрорайоном."),
+    dict(slug="solnechny-gorod", name="Солнечный город", dev="Экодевелопер Природа",
+         addr="Каштакский мкр", district="Центральный район, Каштак", term="очереди 2026–2029, есть сданные дома",
+         price="2-комнатные от 14,26 млн ₽ (от 63,52 м²)",
+         note="Часть домов уже сдана, часть строится. Можно выбрать между готовой квартирой и квартирой в строящейся очереди."),
+    dict(slug="tayozhny", name="Таёжный", dev="Экодевелопер Природа",
+         addr="ул. Кочеткова, 76", district="Центральный район", term="4 кв. 2026",
+         price=None,
+         note="Срок сдачи ближайший, конец 2026 года. Актуальные цены и свободные квартиры уточняю у застройщика в день звонка."),
+    dict(slug="dom-na-zabvo", name="Дом на ЗабВО", dev="Экодевелопер Природа (СЗ «ЗАБВО»)",
+         addr="ул. Токмакова, 30", district="Центральный район", term="4 кв. 2026",
+         price="2-комнатные от 17,33 млн ₽ (от 86,90 м²)",
+         note="Большие квартиры в центре, сдача в конце 2026 года. Подходит, если ищете просторную квартиру и не хотите ждать несколько лет."),
+]
+
+def e(s): return html.escape(s, quote=True)
+
+CSS = """
+:root{--blue:#05415E;--red:#983231;--bg:#F8F8F8;--muted:#4A6B7F;--line:#dfe5ea}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--blue);background:var(--bg);padding-bottom:84px}
+a{color:var(--blue)}img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.top{background:#fff;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
+header.top img{width:150px}
+.phone-top{font-weight:800;text-decoration:none;white-space:nowrap}
+h1,h2,h3{line-height:1.2;font-weight:800;margin:0 0 .5em}
+h1{font-size:30px}h2{font-size:24px;margin-top:1.6em}h3{font-size:19px}
+.hero{padding:28px 0 8px}
+.hero .lead{font-size:19px;color:var(--muted);margin:0 0 18px}
+.hero-grid{display:grid;gap:20px}
+.hero-photo{max-width:260px;border-radius:16px;background:#fff}
+.btn{display:inline-block;background:var(--red);color:#fff;font-weight:800;text-decoration:none;padding:15px 22px;border-radius:12px;font-size:18px}
+.btn-line{display:block;margin-top:8px;font-size:22px;font-weight:800;text-decoration:none}
+.hours{color:var(--muted);font-size:15px}
+.cards{display:grid;gap:14px;grid-template-columns:1fr}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h3 a{text-decoration:none}
+.meta{margin:0;padding:0;list-style:none;font-size:15px}
+.meta li{padding:2px 0}
+.small{font-size:13px;color:var(--muted)}
+ol.steps{padding-left:22px}ol.steps li{margin:6px 0}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:8px 0}
+summary{font-weight:700;cursor:pointer}
+footer{margin-top:40px;background:var(--blue);color:#fff;padding:24px 0;font-size:14px}
+footer a{color:#fff}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px;display:flex;justify-content:center;z-index:10}
+.sticky .btn{width:100%;max-width:520px;text-align:center}
+.cookie{position:fixed;left:10px;right:10px;bottom:80px;background:var(--blue);color:#fff;padding:12px 14px;border-radius:12px;font-size:14px;display:none;z-index:11}
+.cookie button{margin-left:8px;background:#fff;color:var(--blue);border:0;border-radius:8px;padding:6px 12px;font-weight:700}
+.cookie a{color:#fff}
+@media(min-width:760px){
+ body{padding-bottom:0}.sticky{display:none}.cookie{bottom:16px;max-width:560px}
+ h1{font-size:40px}.hero-grid{grid-template-columns:1fr 260px;align-items:center}
+ .cards{grid-template-columns:1fr 1fr}
+}
+"""
+
+COOKIE_JS = """
+<div class="cookie" id="ck">Сайт использует cookie и Яндекс Метрику, чтобы понимать, откуда приходят посетители. Подробнее в <a href="/politika.html">политике</a>.<button onclick="localStorage.setItem('ck','1');this.parentNode.style.display='none'">Понятно</button></div>
+<script>
+if(!localStorage.getItem('ck'))document.getElementById('ck').style.display='block';
+document.addEventListener('click',function(ev){var a=ev.target.closest('a[href^="tel:"]');if(a&&window.ym)ym(%s,'reachGoal','phone_click');});
+</script>
+""" % METRIKA_ID
+
+METRIKA = """<!-- Яндекс Метрика: вставить код счётчика %s после создания -->""" % METRIKA_ID
+
+def page(path, title, desc, body, schema=""):
+    canon = DOMAIN + "/" + (path if path != "index.html" else "")
+    doc = f"""<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{canon}">
+<link rel="stylesheet" href="/style.css">
+{schema}
+{METRIKA}
+</head><body>
+<header class="top"><div class="wrap"><a href="/"><img src="/img/logo.jpg" alt="Надёжный выбор, агентство недвижимости" width="150" height="62"></a>
+<a class="phone-top" href="{PHONE_TEL}">{PHONE_TXT}</a></div></header>
+<main class="wrap">
+{body}
+</main>
+<footer><div class="wrap">
+<p><b>Виктор Сенотрусов</b>, специалист по новостройкам, агентство недвижимости «Надёжный выбор», Чита.<br>
+Телефон: <a href="{PHONE_TEL}">{PHONE_TXT}</a>, звонки с 8:00 до 21:00 по Чите.</p>
+<p>{ORG}</p>
+<p>Не является официальным сайтом застройщика. Цены и сроки взяты из открытых источников и указаны с датой проверки, актуальные условия уточняйте по телефону. Информация на сайте не является публичной офертой.</p>
+<p><a href="/politika.html">Политика обработки персональных данных</a></p>
+</div></footer>
+<div class="sticky"><a class="btn" href="{PHONE_TEL}">Позвонить Виктору</a></div>
+{COOKIE_JS}
+</body></html>
+"""
+    full = os.path.join(OUT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    open(full, "w", encoding="utf-8").write(doc)
+
+def zhk_card(z):
+    price = f"<li>Цена: {e(z['price'])}*</li>" if z["price"] else "<li>Цена: уточняю у застройщика</li>"
+    return f"""<div class="card"><h3><a href="/zhk/{z['slug']}.html">ЖК «{e(z['name'])}»</a></h3>
+<ul class="meta"><li>Застройщик: {e(z['dev'])}</li><li>{e(z['district'])}, {e(z['addr'])}</li><li>Сдача: {e(z['term'])}</li>{price}</ul></div>"""
+
+HOW = """<h2 id="kak">Как я работаю</h2>
+<ol class="steps">
+<li><b>Звонок.</b> Рассказываете, какую квартиру ищете, на какой бюджет и как планируете покупать.</li>
+<li><b>Подбор.</b> Сравниваю ЖК и планировки под ваши условия, говорю честно о сроках и минусах.</li>
+<li><b>Просмотр.</b> Едем в офис продаж или на объект, смотрим своими глазами.</li>
+<li><b>Фиксация у застройщика.</b> Только с вашего согласия я закрепляю вас как своего клиента. Цена квартиры от этого не меняется.</li>
+<li><b>Сделка.</b> Помогаю с документами, ипотекой и приёмкой квартиры.</li>
+</ol>
+<p><b>Кто мне платит.</b> Вознаграждение мне выплачивает застройщик за приведённого покупателя. Вы за мою работу не платите.</p>"""
+
+FAQ = [
+ ("Сколько стоят ваши услуги?", "Для покупателя бесплатно. Застройщик платит агентству вознаграждение за приведённого клиента."),
+ ("Можно ли купить в ипотеку: семейную, дальневосточную, военную?", "Да, многие покупают новостройки в ипотеку. Условия программ меняются, поэтому на звонке я расскажу, какие действуют сейчас и какие ЖК под них подходят. Решение об одобрении принимает банк, я помогаю подготовиться и выбрать банк."),
+ ("Можно ли использовать материнский капитал?", "Да, материнский капитал можно направить на первый взнос или на погашение ипотеки. Расскажу, как это оформить при покупке в новостройке."),
+ ("Что такое эскроу-счёт и зачем он нужен?", "При покупке по договору долевого участия деньги лежат на эскроу-счёте в банке. Застройщик получает их только после сдачи дома. Если дом не сдадут, деньги вернут покупателю."),
+ ("Какие сроки сдачи у ЖК?", "Сроки разные: от конца 2026 до 2029 года. Они указаны в карточке каждого ЖК с датой проверки. Перед сделкой сверяю срок по проектной декларации на наш.дом.рф."),
+ ("Какая отделка в квартирах?", "Зависит от ЖК и даже от дома: без отделки, предчистовая или чистовая. Уточняю у застройщика под конкретную квартиру."),
+ ("Как проходит приёмка квартиры?", "Вы осматриваете квартиру до подписания акта. Найденные недостатки записываются в акт осмотра, застройщик обязан их устранить. Подскажу, на что смотреть."),
+ ("Вы работаете от застройщика?", "Нет. Я агент агентства недвижимости «Надёжный выбор». У агентства есть договоры с застройщиками, поэтому я могу закрепить вас как своего клиента."),
+]
+
+def faq_html():
+    items = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in FAQ)
+    return f'<h2 id="voprosy">Ответы на вопросы</h2>{items}'
+
+def faq_schema():
+    import json
+    d = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+        {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]}
+    return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>'
+
+def org_schema():
+    import json
+    d = {"@context":"https://schema.org","@type":"RealEstateAgent","name":"Виктор Сенотрусов, агентство недвижимости «Надёжный выбор»",
+         "telephone":"+79243735299","areaServed":"Чита","address":{"@type":"PostalAddress","addressLocality":"Чита","addressCountry":"RU"},
+         "openingHours":"Mo-Su 08:00-21:00","url":DOMAIN+"/"}
+    return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>'
+
+# Главная
+cards = "".join(zhk_card(z) for z in ZHK)
+index_body = f"""
+<section class="hero"><div class="hero-grid"><div>
+<h1>Квартира в новостройке Читы без беготни по офисам продаж</h1>
+<p class="lead">Я Виктор Сенотрусов, специалист по новостройкам, 3 года в недвижимости. Подберу ЖК и квартиру под ваш бюджет и ипотеку, схожу с вами на просмотр. Для покупателя бесплатно.</p>
+<a class="btn" href="{PHONE_TEL}">Позвонить Виктору</a>
+<a class="btn-line" href="{PHONE_TEL}">{PHONE_TXT}</a>
+<p class="hours">Звонки с 8:00 до 21:00 по Чите</p>
+</div><img class="hero-photo" src="/img/viktor.jpg" alt="Виктор Сенотрусов" width="260" height="347"></div></section>
+
+<h2 id="zhk">ЖК, с которыми я работаю</h2>
+<p>У агентства есть договоры с этими застройщиками. Здесь я могу провести вас от выбора до ключей.</p>
+<div class="cards">{cards}</div>
+<p class="small">* Цена «от» по данным Циан на {CHECK}. Цены меняются, актуальную назову по телефону.</p>
+{HOW}
+{faq_html()}
+<h2>Позвоните, если</h2>
+<ul><li>выбираете между несколькими ЖК и не понимаете, чем они отличаются;</li>
+<li>хотите купить в семейную, дальневосточную или военную ипотеку;</li>
+<li>переезжаете в Читу из другого города и не можете приехать на все просмотры.</li></ul>
+<p><a class="btn" href="{PHONE_TEL}">Позвонить Виктору</a></p>
+"""
+page("index.html", "Новостройки Читы: подбор квартиры, Виктор Сенотрусов",
+     "Помогу выбрать квартиру в новостройке Читы: Кенон Ривьера Парк, Серебряный бор, Сенсация, Романовский и другие ЖК. Для покупателя бесплатно. 8 924 373-52-99.",
+     index_body, org_schema() + faq_schema())
+
+# Страницы ЖК
+for z in ZHK:
+    price = f"{e(z['price'])} по данным Циан на {CHECK}" if z["price"] else "уточняю у застройщика"
+    others = "".join(f'<li><a href="/zhk/{o["slug"]}.html">ЖК «{e(o["name"])}»</a>, {e(o["district"])}</li>' for o in ZHK if o is not z)
+    body = f"""
+<section class="hero">
+<h1>ЖК «{e(z['name'])}», Чита</h1>
+<p class="lead">Помогу выбрать квартиру в ЖК «{e(z['name'])}», расскажу о сроках и ипотеке. Для покупателя бесплатно.</p>
+<a class="btn" href="{PHONE_TEL}">Позвонить Виктору</a>
+<a class="btn-line" href="{PHONE_TEL}">{PHONE_TXT}</a>
+<p class="hours">Звонки с 8:00 до 21:00 по Чите</p>
+</section>
+<h2>Коротко о ЖК</h2>
+<div class="card"><ul class="meta">
+<li>Застройщик: {e(z['dev'])}</li>
+<li>Адрес: Чита, {e(z['district'])}, {e(z['addr'])}</li>
+<li>Срок сдачи: {e(z['term'])}</li>
+<li>Цена: {price}</li>
+<li>Отделка, планировки и свободные квартиры: уточняю у застройщика под ваш запрос</li>
+</ul></div>
+<p>{e(z['note'])}</p>
+<p class="small">Данные из открытых источников, проверены {CHECK}. Перед сделкой сверяю их с проектной декларацией на наш.дом.рф. Это не официальный сайт застройщика.</p>
+{HOW}
+<h2>Сравнить с другими ЖК</h2><ul>{others}</ul>
+<p><a class="btn" href="{PHONE_TEL}">Позвонить Виктору</a></p>
+"""
+    page(f"zhk/{z['slug']}.html", f"ЖК «{z['name']}» в Чите: цены, сроки, помощь в покупке",
+         f"ЖК «{z['name']}», {z['district']}, сдача {z['term']}. Подбор квартиры и консультация по ипотеке от агента, для покупателя бесплатно.", body)
+
+# Политика
+pol = f"""
+<h1>Политика обработки персональных данных</h1>
+<p class="small">Редакция от {CHECK}</p>
+<h2>1. Кто обрабатывает данные</h2>
+<p>Оператор: {ORG}, г. Чита. Связь с оператором: {PHONE_TXT}.</p>
+<h2>2. Какие данные собираются</h2>
+<p>На сайте нет форм, и мы не просим вводить имя или телефон. При посещении сайта сервис Яндекс Метрика автоматически собирает обезличенные технические данные: cookie, IP-адрес, сведения о браузере и устройстве, страницы, которые вы открыли, источник перехода и действия на сайте, например нажатие на номер телефона.</p>
+<h2>3. Зачем</h2>
+<p>Чтобы понимать, откуда приходят посетители, какие страницы полезны и какая реклама работает.</p>
+<h2>4. Кому передаются</h2>
+<p>Данные обрабатывает ООО «Яндекс» как поставщик сервиса Яндекс Метрика по своим правилам. Другим лицам данные не передаются и не продаются.</p>
+<h2>5. Как отказаться</h2>
+<p>Вы можете запретить cookie в настройках браузера или установить блокировщик Метрики. Сайт продолжит работать.</p>
+<h2>6. Срок хранения</h2>
+<p>Данные хранятся в Яндекс Метрике в течение срока, установленного сервисом, и не дольше, чем нужно для указанных целей.</p>
+<h2>7. Телефонный звонок</h2>
+<p>Если вы позвонили, номер телефона и сведения из разговора используются только для консультации и подбора квартиры. Фиксация у застройщика происходит только с вашего согласия.</p>
+<h2>8. Ваши права</h2>
+<p>Вы можете запросить сведения о ваших данных, их уточнение или удаление, позвонив по номеру {PHONE_TXT}.</p>
+"""
+page("politika.html", "Политика обработки персональных данных", "Политика обработки персональных данных сайта Виктора Сенотрусова.", pol)
+
+open(os.path.join(OUT, "style.css"), "w", encoding="utf-8").write(CSS)
+urls = [""] + [f"zhk/{z['slug']}.html" for z in ZHK] + ["politika.html"]
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
+     "".join(f"<url><loc>{DOMAIN}/{u}</loc><lastmod>2026-12-17</lastmod></url>\n" for u in urls) + "</urlset>\n"
+open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(sm)
+open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
+print("ok", len(urls))
