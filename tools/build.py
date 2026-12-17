@@ -4,7 +4,7 @@ import sys, os, html
 
 OUT = sys.argv[1]
 DOMAIN = "https://novostroyki-chita.ru"   # заменить после покупки домена
-METRIKA_ID = "00000000"       # заменить на номер счётчика Метрики
+METRIKA_ID = "115156232"
 PHONE_TXT = "8 924 373-52-99"
 PHONE_TEL = "tel:+79243735299"
 CHECK = "17.12.2026"
@@ -97,7 +97,17 @@ document.addEventListener('click',function(ev){var a=ev.target.closest('a[href^=
 </script>
 """ % METRIKA_ID
 
-METRIKA = """<!-- Яндекс Метрика: вставить код счётчика %s после создания -->""" % METRIKA_ID
+METRIKA = """<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+m[i].l=1*new Date();
+for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=ID', 'ym');
+ym(ID, 'init', {ssr:true, webvisor:true, clickmap:true, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/ID" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->""".replace("ID", METRIKA_ID)
 
 def page(path, title, desc, body, schema=""):
     R = "../" * path.count("/")
@@ -239,7 +249,7 @@ pol = f"""
 <h2>1. Кто обрабатывает данные</h2>
 <p>Оператор: {ORG}, г. Чита. Связь с оператором: {PHONE_TXT}.</p>
 <h2>2. Какие данные собираются</h2>
-<p>На сайте нет форм, и мы не просим вводить имя или телефон. При посещении сайта сервис Яндекс Метрика автоматически собирает обезличенные технические данные: cookie, IP-адрес, сведения о браузере и устройстве, страницы, которые вы открыли, источник перехода и действия на сайте, например нажатие на номер телефона.</p>
+<p>На сайте нет форм, и мы не просим вводить имя или телефон. При посещении сайта сервис Яндекс Метрика автоматически собирает обезличенные технические данные: cookie, IP-адрес, сведения о браузере и устройстве, страницы, которые вы открыли, источник перехода и действия на сайте, например нажатие на номер телефона. Включён Вебвизор: он записывает движения мыши, прокрутку и нажатия на страницах сайта в обезличенном виде, без содержимого полей ввода.</p>
 <h2>3. Зачем</h2>
 <p>Чтобы понимать, откуда приходят посетители, какие страницы полезны и какая реклама работает.</p>
 <h2>4. Кому передаются</h2>
