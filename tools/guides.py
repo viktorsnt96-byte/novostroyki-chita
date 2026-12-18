@@ -6,7 +6,7 @@ EXTRA = ["ceny-novostroek.html", "rayony.html", "ipoteka.html", "kak-kupit.html"
 CALL = f'<p><a class="btn" href="{PHONE_TEL}">Позвонить Виктору</a></p>'
 
 def _hero(h1, lead):
-    return f"""<section class="hero">
+    return f"""<section class="hero solo">
 <h1>{e(h1)}</h1>
 <p class="lead">{e(lead)}</p>
 <a class="btn" href="{PHONE_TEL}">Позвонить Виктору</a>
