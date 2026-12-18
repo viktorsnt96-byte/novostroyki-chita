@@ -97,6 +97,10 @@ h1{font-size:30px}h2{font-size:24px;margin-top:1.6em}h3{font-size:19px}
 .meta{margin:0;padding:0;list-style:none;font-size:15px}
 .meta li{padding:2px 0}
 .small{font-size:13px;color:var(--muted)}
+.crumbs{margin:14px 0 0}
+table.t{width:100%;border-collapse:collapse;background:#fff;font-size:15px}
+table.t th,table.t td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.tw{overflow-x:auto}
 ol.steps{padding-left:22px}ol.steps li{margin:6px 0}
 details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:8px 0}
 summary{font-weight:700;cursor:pointer}
@@ -158,6 +162,7 @@ def page(path, title, desc, body, schema=""):
 Телефон: <a href="{PHONE_TEL}">{PHONE_TXT}</a>, звонки с 8:00 до 21:00 по Чите.</p>
 <p>{ORG}</p>
 <p>Не является официальным сайтом застройщика. Цены и сроки взяты из открытых источников и указаны с датой проверки, актуальные условия уточняйте по телефону. Информация на сайте не является публичной офертой.</p>
+<p><a href="{R}index.html#zhk">Все ЖК</a> · <a href="{R}ceny-novostroek.html">Цены на новостройки</a> · <a href="{R}rayony.html">Новостройки по районам</a> · <a href="{R}ipoteka.html">Ипотека на новостройку</a> · <a href="{R}kak-kupit.html">Как купить квартиру в новостройке</a></p>
 <p><a href="{R}politika.html">Политика обработки персональных данных</a></p>
 </div></footer>
 <div class="sticky"><a class="btn" href="{PHONE_TEL}">Позвонить Виктору</a></div>
@@ -199,14 +204,14 @@ FAQ = [
  ("Вы работаете от застройщика?", "Нет. Я агент агентства недвижимости «Надёжный выбор». У агентства есть договоры с застройщиками, поэтому я могу закрепить вас как своего клиента."),
 ]
 
-def faq_html():
-    items = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in FAQ)
-    return f'<h2 id="voprosy">Ответы на вопросы</h2>{items}'
+def faq_html(faq=None, title="Ответы на вопросы"):
+    items = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in (faq or FAQ))
+    return f'<h2 id="voprosy">{e(title)}</h2>{items}'
 
-def faq_schema():
+def faq_schema(faq=None):
     import json
     d = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-        {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]}
+        {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in (faq or FAQ)]}
     return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>'
 
 def org_schema():
@@ -215,6 +220,32 @@ def org_schema():
          "telephone":"+79243735299","areaServed":"Чита","address":{"@type":"PostalAddress","addressLocality":"Чита","addressCountry":"RU"},
          "openingHours":"Mo-Su 08:00-21:00","url":DOMAIN+"/"}
     return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>'
+
+def crumbs_schema(items):
+    import json
+    d = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+        {"@type":"ListItem","position":i+1,"name":n,"item":DOMAIN+"/"+u} for i,(n,u) in enumerate(items)]}
+    return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>'
+
+def crumbs_html(items):
+    parts = [f'<a href="/{u}">{e(n)}</a>' for n, u in items[:-1]] + [e(items[-1][0])]
+    return '<p class="small crumbs">' + " / ".join(parts) + '</p>'
+
+def zhk_faq(z):
+    n = z["name"]
+    f = []
+    if z["rows"]:
+        lst = "; ".join(f"{t.lower()} {c}" for t, c, a in z["rows"])
+        f.append((f"Сколько стоит квартира в ЖК «{n}»?", f"По данным сайта застройщика на {z['checked']}: {lst}. Цены меняются, точную стоимость нужной квартиры назову по телефону."))
+        lst2 = "; ".join(f"{t.lower()} {a}" for t, c, a in z["rows"])
+        f.append((f"Какие планировки и площади есть в ЖК «{n}»?", f"В продаже: {lst2}. Подберу планировку под состав семьи и бюджет."))
+    elif z["price"]:
+        f.append((f"Сколько стоит квартира в ЖК «{n}»?", f"{z['price']} по открытым данным на {z['checked']}. Актуальную цену назову по телефону."))
+    f.append((f"Когда сдача ЖК «{n}»?", f"Срок сдачи: {z['term']}. Перед сделкой сверяю срок по проектной декларации на наш.дом.рф."))
+    f.append((f"Кто застройщик ЖК «{n}»?", f"{z['dev']}. У агентства «Надёжный выбор» есть договор с застройщиком, поэтому подбор и сопровождение для вас бесплатны."))
+    f.append((f"Можно ли купить квартиру в ЖК «{n}» в ипотеку?", "Да, в новостройках обычно доступны рыночная, семейная, дальневосточная и военная ипотека, а также материнский капитал. Какие программы подходят именно вам и под какие квартиры, разберём на звонке."))
+    f.append((f"Где находится ЖК «{n}»?", f"Чита, {z['district']}, {z['addr']}. Могу показать дом и окрестности на просмотре."))
+    return f
 
 # Главная
 cards = "".join(zhk_card(z) for z in ZHK)
@@ -231,6 +262,7 @@ index_body = f"""
 <p>У агентства есть договоры с этими застройщиками. Здесь я могу провести вас от выбора до ключей.</p>
 <div class="cards">{cards}</div>
 <p class="small">* Цены «от» взяты с сайтов застройщиков {CHECK}, по ЖК «Кенон Ривьера Парк» по данным Циан. Дата проверки указана на странице каждого ЖК. Цены меняются, актуальную назову по телефону.</p>
+<p>Сравните ЖК между собой: <a href="/ceny-novostroek.html">цены на новостройки Читы в одной таблице</a>, <a href="/rayony.html">новостройки по районам</a>, <a href="/ipoteka.html">ипотека на новостройку</a>, <a href="/kak-kupit.html">как купить квартиру в новостройке по шагам</a>.</p>
 {HOW}
 {faq_html()}
 <h2>Позвоните, если</h2>
@@ -239,7 +271,7 @@ index_body = f"""
 <li>переезжаете в Читу из другого города и не можете приехать на все просмотры.</li></ul>
 <p><a class="btn" href="{PHONE_TEL}">Позвонить Виктору</a></p>
 """
-page("index.html", "Новостройки Читы: подбор квартиры, Виктор Сенотрусов",
+page("index.html", "Новостройки Читы: цены, ЖК, подбор квартиры бесплатно",
      "Помогу выбрать квартиру в новостройке Читы: Кенон Ривьера Парк, Серебряный бор, Сенсация, Романовский и другие ЖК. Для покупателя бесплатно. 8 924 373-52-99.",
      index_body, org_schema() + faq_schema())
 
@@ -260,6 +292,7 @@ for z in ZHK:
 <p class="small">Минимальные цены свободных квартир по данным {e(srcname)} на {z['checked']}. Цены меняются, актуальную назову по телефону.</p></div>"""
     others = "".join(f'<li><a href="/zhk/{o["slug"]}.html">ЖК «{e(o["name"])}»</a>, {e(o["district"])}</li>' for o in ZHK if o is not z)
     body = f"""
+{crumbs_html([("Новостройки Читы", ""), ("ЖК «" + z['name'] + "»", "zhk/" + z['slug'] + ".html")])}
 <section class="hero">
 <h1>ЖК «{e(z['name'])}», Чита</h1>
 <p class="lead">Помогу выбрать квартиру в ЖК «{e(z['name'])}», расскажу о сроках и ипотеке. Для покупателя бесплатно.</p>
@@ -278,12 +311,15 @@ for z in ZHK:
 {rows}
 <p>{e(z['note'])}</p>
 <p class="small">Данные из открытых источников, проверены {z['checked']}. Перед сделкой сверяю их с проектной декларацией на наш.дом.рф. Это не официальный сайт застройщика.</p>
+{faq_html(zhk_faq(z), "Вопросы о ЖК «" + z['name'] + "»")}
 {HOW}
 <h2>Сравнить с другими ЖК</h2><ul>{others}</ul>
+<p>Посмотрите также <a href="/ceny-novostroek.html">сравнение цен на новостройки Читы</a> и <a href="/rayony.html">новостройки по районам</a>.</p>
 <p><a class="btn" href="{PHONE_TEL}">Позвонить Виктору</a></p>
 """
     page(f"zhk/{z['slug']}.html", f"ЖК «{z['name']}» в Чите: цены, сроки, помощь в покупке",
-         f"ЖК «{z['name']}», {z['district']}, сдача {z['term']}. Подбор квартиры и консультация по ипотеке от агента, для покупателя бесплатно.", body)
+         f"ЖК «{z['name']}», {z['district']}, сдача {z['term']}. Подбор квартиры и консультация по ипотеке от агента, для покупателя бесплатно.", body,
+         faq_schema(zhk_faq(z)) + crumbs_schema([("Новостройки Читы", ""), ("ЖК «" + z['name'] + "»", "zhk/" + z['slug'] + ".html")]))
 
 # Политика
 pol = f"""
@@ -308,8 +344,10 @@ pol = f"""
 """
 page("politika.html", "Политика обработки персональных данных", "Политика обработки персональных данных сайта Виктора Сенотрусова.", pol)
 
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "guides.py"), encoding="utf-8").read())
+
 open(os.path.join(OUT, "style.css"), "w", encoding="utf-8").write(CSS)
-urls = [""] + [f"zhk/{z['slug']}.html" for z in ZHK] + ["politika.html"]
+urls = [""] + [f"zhk/{z['slug']}.html" for z in ZHK] + EXTRA + ["politika.html"]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
      "".join(f"<url><loc>{DOMAIN}/{u}</loc><lastmod>2026-12-18</lastmod></url>\n" for u in urls) + "</urlset>\n"
 open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(sm)
