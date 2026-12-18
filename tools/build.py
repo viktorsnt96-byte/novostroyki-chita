@@ -82,6 +82,36 @@ ZHK = [
          note="Большие квартиры в центре. По сайту застройщика сейчас в продаже 3 квартиры. Про срок на сайте застройщика написано по-разному: и «дом сдан», и «сдача 3 кв. 2026», поэтому точный статус дома уточню у застройщика и скажу на звонке."),
 ]
 
+# Другие ЖК Читы (данные Циан на 17.12.2026, цены сверяем у застройщика по запросу).
+def _o(slug, name, dev, addr, district, term, note, price=None):
+    return dict(slug=slug, name=name, dev=dev, addr=addr, district=district, term=term, price=price,
+                src="cian", checked="17.12.2026", rows=[], note=note, other=True)
+ZHK += [
+    _o("ryabinovaya-roshcha", "Рябиновая Роща", "Группа Самолет", "ул. Железобетонная", "Железнодорожный район", "2026–2027",
+       "Один из самых доступных ЖК Читы по цене входа. Федеральный застройщик, дома сдаются в 2026–2027 годах. Сравним с Романовским и Хорошим в том же районе.",
+       price="студии от 5,14 млн ₽ (от 28,6 м²)"),
+    _o("krasivyy", "Красивый", "Мир", "ул. Проезжая", "Центральный район", "1 кв. 2027",
+       "Центральный район, сдача в начале 2027 года. Цены на агрегаторах расходятся, поэтому актуальную стоимость уточним у застройщика под вашу квартиру."),
+    _o("general", "Генерал", "ДВМ-Чита", "ул. Генерала Белика, 6", "Центральный район", "1 кв. 2029",
+       "Центральный район, срок сдачи 2029 год. Подходит, если вы не торопитесь с переездом и хотите зафиксировать цену на ранней стадии стройки."),
+    _o("mechtateli", "Мечтатели", "Мир", "ул. Нерчинско-Заводская", "Ингодинский район", "2026–2027",
+       "Микрорайон в Ингодинском районе от застройщика «Мир». Дома сдаются в 2026–2027 годах, подберём дом под ваш срок переезда."),
+    _o("akademicheskiy", "Академический", "Региональное управление строительства", "ул. Петровско-Заводская", "Ингодинский район", "3 кв. 2028",
+       "Ингодинский район, сдача в 2028 году. Расскажем, на каком этапе стройка и какие планировки есть в продаже."),
+    _o("karamel", "Карамель", "СтройСфера", "Аптечный проезд", "Ингодинский район", "2 кв. 2028",
+       "Ингодинский район, сдача в 2028 году. Точный адрес корпусов и цены уточним у застройщика."),
+    _o("sovremennik", "Современник", "Региональное управление строительства", "ул. Костюшко-Григоровича", "Центральный район", "2027–2029",
+       "Центральный район, дома сдаются с 2027 по 2029 год. Поможем выбрать корпус с подходящим сроком."),
+    _o("shilovskiy", "Шиловский", "Тантал", "ул. Шилова", "Центральный район", "4 кв. 2028",
+       "Центральный район, рядом Панамасити. Если выбираете между ними, сравним планировки и сроки."),
+    _o("zvezdnyy", "Звёздный", "Тантал", "ул. Красной Звезды, 38", "Центральный район", "4 кв. 2026",
+       "Центральный район, сдача в конце 2026 года. Подходит, если хотите переехать скоро."),
+    _o("oktyabrskiy", "Октябрьский", "СЗ РУС", "ул. Алданская", "Центральный район", "4 кв. 2028",
+       "Новый квартал в микрорайоне Октябрьский, сдача в 2028 году. Расскажем, что известно о проекте и сроках."),
+]
+MAIN = [z for z in ZHK if not z.get("other")]
+OTHERS = [z for z in ZHK if z.get("other")]
+
 def e(s): return html.escape(s, quote=True)
 
 CSS = """
@@ -195,6 +225,13 @@ def page(path, title, desc, body, schema=""):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Агентство недвижимости «Надёжный выбор»">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{DOMAIN}/img/og.jpg">
+<meta property="og:locale" content="ru_RU">
 <link rel="canonical" href="{canon}">
 <link rel="stylesheet" href="{R}style.css">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -216,6 +253,7 @@ def page(path, title, desc, body, schema=""):
 <p>{ORG}</p>
 <p>Не является официальным сайтом застройщика. Цены и сроки указаны справочно, актуальные условия уточняйте по телефону. Информация на сайте не является публичной офертой.</p>
 <p><a href="{R}index.html#zhk">Все ЖК</a> · <a href="{R}ceny-novostroek.html">Цены на новостройки</a> · <a href="{R}rayony.html">Новостройки по районам</a> · <a href="{R}ipoteka.html">Ипотека на новостройку</a> · <a href="{R}kak-kupit.html">Как купить квартиру в новостройке</a></p>
+<p><a href="{R}studii-chita.html">Студии</a> · <a href="{R}odnokomnatnye-chita.html">1-комнатные</a> · <a href="{R}dvuhkomnatnye-chita.html">2-комнатные</a> · <a href="{R}trehkomnatnye-chita.html">3-комнатные</a> · <a href="{R}semeynaya-ipoteka-chita.html">Семейная ипотека</a> · <a href="{R}dalnevostochnaya-ipoteka-chita.html">Дальневосточная ипотека</a> · <a href="{R}voennaya-ipoteka-chita.html">Военная ипотека</a> · <a href="{R}matkapital-novostroyka-chita.html">Материнский капитал</a> · <a href="{R}novostroyki-centralnyy-rayon.html">Центральный район</a> · <a href="{R}novostroyki-zheleznodorozhnyy-rayon.html">Железнодорожный район</a> · <a href="{R}novostroyki-ingodinskiy-rayon.html">Ингодинский район</a> · <a href="{R}novostroyki-chernovskiy-rayon.html">Черновский район</a> · <a href="{R}pereezd-v-chitu.html">Переезд в Читу</a></p>
 <p><a href="{R}politika.html">Политика обработки персональных данных</a></p>
 </div></footer>
 <div class="sticky"><a class="btn" href="{PHONE_TEL}">Позвонить в агентство</a></div>
@@ -232,7 +270,7 @@ def zhk_card(z):
     elif z.get("soldout"):
         price = f"<li>{e(z['soldout'])}</li>"
     else:
-        price = "<li>Цена: уточняю у застройщика</li>"
+        price = "<li>Цена: уточняем у застройщика</li>"
     return f"""<div class="card"><h3><a href="/zhk/{z['slug']}.html">ЖК «{e(z['name'])}»</a></h3>
 <ul class="meta"><li>Застройщик: {e(z['dev'])}</li><li>{e(z['district'])}, {e(z['addr'])}</li><li>Сдача: {e(z['term'])}</li>{price}</ul></div>"""
 
@@ -304,7 +342,8 @@ def zhk_faq(z):
     return f
 
 # Главная
-cards = "".join(zhk_card(z) for z in ZHK)
+cards = "".join(zhk_card(z) for z in MAIN)
+other_cards = "".join(zhk_card(z) for z in OTHERS)
 index_body = f"""
 <section class="hero"><div class="hero-grid"><div>
 <h1>Новостройки Читы: подбор квартиры без комиссии</h1>
@@ -337,8 +376,12 @@ index_body = f"""
 <h2 id="zhk">ЖК, с которыми мы работаем</h2>
 <p>Проведём вас от выбора квартиры до ключей: подбор, просмотр, ипотека и сопровождение сделки под ключ.</p>
 <div class="cards">{cards}</div>
+<h2 id="drugie">Другие новостройки Читы</h2>
+<p>Поможем и с квартирой в этих ЖК: узнаем актуальные цены и планировки у застройщика, сходим с вами на просмотр.</p>
+<div class="cards">{other_cards}</div>
 <p class="small">Цены меняются, актуальную назовём по телефону.</p>
 <p>Сравните ЖК между собой: <a href="/ceny-novostroek.html">цены на новостройки Читы в одной таблице</a>, <a href="/rayony.html">новостройки по районам</a>, <a href="/ipoteka.html">ипотека на новостройку</a>, <a href="/kak-kupit.html">как купить квартиру в новостройке по шагам</a>.</p>
+<p>Квартиры по типу: <a href="/studii-chita.html">студии</a>, <a href="/odnokomnatnye-chita.html">1-комнатные</a>, <a href="/dvuhkomnatnye-chita.html">2-комнатные</a>, <a href="/trehkomnatnye-chita.html">3-комнатные</a>. Покупка: <a href="/semeynaya-ipoteka-chita.html">семейная ипотека</a>, <a href="/dalnevostochnaya-ipoteka-chita.html">дальневосточная ипотека</a>, <a href="/voennaya-ipoteka-chita.html">военная ипотека</a>, <a href="/matkapital-novostroyka-chita.html">материнский капитал</a>, <a href="/pereezd-v-chitu.html">переезд в Читу</a>.</p>
 {HOW}
 {faq_html()}
 <h2>Позвоните, если</h2>
@@ -359,7 +402,7 @@ for z in ZHK:
     elif z.get("soldout"):
         price = f"{e(z['soldout'])} (проверено {z['checked']})"
     else:
-        price = "уточняю у застройщика"
+        price = "уточняем у застройщика"
     rows = ""
     if z["rows"]:
         trs = "".join(f"<li>{e(t)}: {e(c)}, {e(a)}</li>" for t, c, a in z["rows"])
@@ -382,7 +425,7 @@ for z in ZHK:
 <li>Адрес: Чита, {e(z['district'])}, {e(z['addr'])}</li>
 <li>Срок сдачи: {e(z['term'])}</li>
 <li>Цена: {price}</li>
-<li>Отделка, планировки и свободные квартиры: уточняю у застройщика под ваш запрос</li>
+<li>Отделка, планировки и свободные квартиры: уточняем у застройщика под ваш запрос</li>
 </ul></div>
 {rows}
 <p>{e(z['note'])}</p>
@@ -421,9 +464,10 @@ pol = f"""
 page("politika.html", "Политика обработки персональных данных", "Политика обработки персональных данных сайта Виктора Сенотрусова.", pol)
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "guides.py"), encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "extra.py"), encoding="utf-8").read())
 
 open(os.path.join(OUT, "style.css"), "w", encoding="utf-8").write(CSS)
-urls = [""] + [f"zhk/{z['slug']}.html" for z in ZHK] + EXTRA + ["politika.html"]
+urls = [""] + [f"zhk/{z['slug']}.html" for z in ZHK] + EXTRA + EXTRA2 + ["politika.html"]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
      "".join(f"<url><loc>{DOMAIN}/{u}</loc><lastmod>2026-12-18</lastmod></url>\n" for u in urls) + "</urlset>\n"
 open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(sm)
