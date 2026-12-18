@@ -1,0 +1,19 @@
+name: IndexNow
+# После каждого обновления сайта сообщает Яндексу (IndexNow) обо всех адресах из sitemap.xml.
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml']
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Подождать публикации GitHub Pages
+        run: sleep 90
+      - name: Отправить адреса в IndexNow
+        run: |
+          KEY=3a39690ba5e00cc3a620659eac0c180e
+          URLS=$(grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//' | python3 -c 'import sys,json;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
+          BODY=$(printf '{"host":"novostroyki-chita.ru","key":"%s","keyLocation":"https://novostroyki-chita.ru/%s.txt","urlList":%s}' "$KEY" "$KEY" "$URLS")
+          curl -sS -o /dev/null -w 'yandex: %{http_code}\n' -X POST https://yandex.com/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$BODY"
