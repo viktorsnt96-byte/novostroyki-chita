@@ -54,13 +54,17 @@ ZHK = [
                ("3-комнатные", "18,22 млн ₽", "96,3 м²")],
          note="Центральный район, сдача в 2028 году. Сравню с Романовским того же застройщика, если вы выбираете между центром и микрорайоном."),
     dict(slug="solnechny-gorod", name="Солнечный город", dev="Экодевелопер Природа",
-         addr="Каштакский мкр", district="Центральный район, Каштак", term="в продаже квартиры со сдачей в 4 кв. 2026 и 2 кв. 2029",
-         price="студии от 5,33 млн ₽ (от 22,5 м²)", src="dev", srcurl="sg.priroda.dev", checked=CHECK,
-         rows=[("Студии", "от 5,33 млн ₽", "от 22,5 м²"),
-               ("2-комнатные (европланировки)", "от 7,29 млн ₽", "от 40 м²"),
-               ("3-комнатные", "от 8,31 млн ₽", "от 46,4 м²"),
-               ("4-комнатные", "от 13,98 млн ₽", "от 73,6 м²")],
-         note="Часть домов уже сдана, сейчас продаётся вторая очередь. Можно выбрать квартиру с ближайшим сроком сдачи или в доме, который сдаётся позже."),
+         addr="Каштакский мкр", district="Центральный район, Каштак", term="первая очередь: ключи до 30 июня 2027 года; новая очередь: старт продаж, сдача позже",
+         price="студии от 5,13 млн ₽ (от 22,5 м²)", src="dev", srcurl="Природа", checked=CHECK,
+         rows=[("Студии", "от 5,13 млн ₽", "22,5–26,2 м²"),
+               ("Евро-2 (кухня-гостиная и спальня)", "от 7,77 млн ₽", "38,3–50,8 м²"),
+               ("3-комнатные (евро-3)", "от 10,32 млн ₽", "55,4 м²"),
+               ("4-комнатные", "от 14,13 млн ₽", "72,8–76,7 м²")],
+         photos=[("studiya-26-2.jpg", "Студия 26,2 м² в ЖК «Солнечный город», планировка"),
+                 ("evro-2-50-8.jpg", "Евро-2 50,8 м² в ЖК «Солнечный город», планировка"),
+                 ("3k-55-4.jpg", "3-комнатная квартира 55,4 м² в ЖК «Солнечный город», планировка"),
+                 ("4k-72-8.jpg", "4-комнатная квартира 72,8 м² в ЖК «Солнечный город», планировка")],
+         note="Сейчас в продаже первая очередь с ключами до 30 июня 2027 года и предчистовой отделкой, а также новая очередь на старте продаж: на старте цена ниже, но ждать дольше. Ежемесячный платёж по ипотеке, по расчёту застройщика, от 20 740 ₽ за студию и от 30 353 ₽ за евро-2 и 3-комнатную. Подберём очередь под ваш срок переезда и бюджет."),
     dict(slug="horoshiy", name="Хороший", dev="Атолл",
          addr="ул. Магистральная", district="Железнодорожный район", term="2026–2027",
          price="1-комнатные от 6,78 млн ₽ (от 33,1 м²)", src="cian", checked="17.12.2026", rows=[],
@@ -155,6 +159,10 @@ main.wrap>p,main.wrap>ul,main.wrap>ol{max-width:860px}
 .card .meta li+li{border-top:1px solid rgba(255,255,255,.06)}
 .small{font-size:13px;color:var(--muted)}
 .crumbs{margin:14px 0 0}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:760px){.gallery{grid-template-columns:repeat(4,1fr)}}
+.ph{margin:0}.ph img{width:100%;height:auto;border-radius:12px}
+.ph figcaption{font-size:13px;margin-top:6px;opacity:.85}
 .person{display:flex;flex-direction:column;align-items:flex-start}
 .person img{width:200px;height:240px;object-fit:cover;object-position:top;border-radius:14px;margin-bottom:14px;background:#fff;box-shadow:0 12px 30px -10px rgba(0,0,0,.6);border:1px solid var(--line)}
 .person p{flex:1}
@@ -409,6 +417,10 @@ for z in ZHK:
         rows = f"""<h2>Цены и площади</h2>
 <div class="card"><ul class="meta">{trs}</ul>
 <p class="small">Минимальные цены свободных квартир на {z['checked']}. Цены меняются, актуальную назовём по телефону.</p></div>"""
+    gallery = ""
+    if z.get("photos"):
+        figs = "".join(f'<figure class="ph"><img src="/img/zhk/{z["slug"]}/{f}" alt="{e(alt)}" loading="lazy" width="720" height="1280"><figcaption>{e(alt.split(", ")[0])}</figcaption></figure>' for f, alt in z["photos"])
+        gallery = f'<h2>Планировки</h2><div class="gallery">{figs}</div>'
     others = "".join(f'<li><a href="/zhk/{o["slug"]}.html">ЖК «{e(o["name"])}»</a>, {e(o["district"])}</li>' for o in ZHK if o is not z)
     body = f"""
 {crumbs_html([("Новостройки Читы", ""), ("ЖК «" + z['name'] + "»", "zhk/" + z['slug'] + ".html")])}
@@ -428,6 +440,7 @@ for z in ZHK:
 <li>Отделка, планировки и свободные квартиры: уточняем у застройщика под ваш запрос</li>
 </ul></div>
 {rows}
+{gallery}
 <p>{e(z['note'])}</p>
 <p class="small">Данные на {z['checked']}. Перед сделкой сверяем их с проектной декларацией на наш.дом.рф. Это не официальный сайт застройщика.</p>
 {faq_html(zhk_faq(z), "Вопросы о ЖК «" + z['name'] + "»")}
