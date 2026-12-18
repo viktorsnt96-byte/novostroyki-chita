@@ -110,6 +110,10 @@ h1{font-size:30px}h2{font-size:24px;margin-top:1.6em}h3{font-size:19px}
 .meta li{padding:2px 0}
 .small{font-size:13px;color:var(--muted)}
 .crumbs{margin:14px 0 0}
+.person{display:flex;flex-direction:column;align-items:flex-start}
+.person img{width:200px;height:240px;object-fit:cover;object-position:top;border-radius:12px;margin-bottom:12px;background:#fff}
+.person p{flex:1}
+.person .btn{margin-top:auto}
 table.t{width:100%;border-collapse:collapse;background:#fff;font-size:15px}
 table.t th,table.t td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
 .tw{overflow-x:auto}
@@ -269,12 +273,13 @@ def zhk_faq(z):
 cards = "".join(zhk_card(z) for z in ZHK)
 index_body = f"""
 <section class="hero"><div class="hero-grid"><div>
-<h1>Квартира в новостройке Читы без беготни по офисам продаж</h1>
-<p class="lead">Я Виктор Сенотрусов, специалист по новостройкам, 3 года в недвижимости. Подберу ЖК и квартиру под ваш бюджет и ипотеку, схожу с вами на просмотр. Подбор без комиссии: покупатель нам ничего не платит.</p>
-<a class="btn" href="{PHONE_TEL}">Позвонить Виктору</a>
+<h1>Новостройки Читы: подбор квартиры без комиссии</h1>
+<p class="lead">Агентство недвижимости «Надёжный выбор». Подберём ЖК и квартиру под ваш бюджет, поможем получить одобрение ипотеки, работаем со всеми видами сертификатов и сопроводим сделку до ключей. Покупатель нам ничего не платит: вознаграждение агентству выплачивает застройщик.</p>
+<ul class="meta" style="margin-bottom:16px"><li>✓ Договоры с застройщиками Читы, поможем и в любом другом ЖК города</li><li>✓ Все виды ипотеки: семейная, дальневосточная, военная, рыночная</li><li>✓ Материнский капитал и жилищные сертификаты</li></ul>
+<a class="btn" href="{PHONE_TEL}">Позвонить в агентство</a>
 <a class="btn-line" href="{PHONE_TEL}">{PHONE_TXT}</a>
-<p class="hours">Звонки с 8:00 до 21:00 по Чите</p>
-</div><img class="hero-photo" src="/img/viktor.jpg" alt="Виктор Сенотрусов" width="260" height="347"></div></section>
+<p class="hours">Звонки с 8:00 до 21:00 по Чите · <a href="{GIS}" rel="noopener" target="_blank">мы в 2ГИС</a></p>
+</div><img class="hero-photo" src="/img/logo.jpg" alt="Агентство недвижимости «Надёжный выбор», Чита" width="260" height="108"></div></section>
 
 <h2>Без комиссии для покупателя</h2>
 <div class="cards">
@@ -285,18 +290,18 @@ index_body = f"""
 </div>
 
 <h2 id="komanda">Кто вам поможет</h2>
-<div class="cards">
-<div class="card"><img src="/img/oksana.jpg" alt="{DIR_NAME}, директор агентства недвижимости «Надёжный выбор»" width="160" height="160" style="width:160px;border-radius:12px;margin-bottom:10px">
-<h3>{DIR_NAME}</h3><p>Директор агентства недвижимости «Надёжный выбор». Поможет выбрать квартиру в любом ЖК Читы.</p>
-<p><a class="btn" href="{DIR_PHONE_TEL}">{DIR_PHONE_TXT}</a></p></div>
-<div class="card"><img src="/img/viktor.jpg" alt="Виктор Сенотрусов, специалист по новостройкам" width="160" height="213" style="width:160px;border-radius:12px;margin-bottom:10px">
+<div class="cards team">
+<div class="card person"><img src="/img/oksana.jpg" alt="{DIR_NAME}, директор агентства недвижимости «Надёжный выбор»" width="200" height="240">
+<h3>{DIR_NAME}</h3><p>Директор агентства недвижимости «Надёжный выбор», 10 лет в недвижимости. Поможет выбрать квартиру в любом ЖК Читы.</p>
+<a class="btn" href="{DIR_PHONE_TEL}">{DIR_PHONE_TXT}</a></div>
+<div class="card person"><img src="/img/viktor.jpg" alt="Виктор Сенотрусов, специалист по новостройкам" width="200" height="240">
 <h3>Виктор Сенотрусов</h3><p>Специалист по новостройкам, 3 года в недвижимости. Подбор, просмотры, ипотека, сопровождение сделки.</p>
-<p><a class="btn" href="{PHONE_TEL}">{PHONE_TXT}</a></p></div>
+<a class="btn" href="{PHONE_TEL}">{PHONE_TXT}</a></div>
 </div>
 <p>Мы в 2ГИС: <a href="{GIS}" rel="noopener" target="_blank">адрес агентства и отзывы клиентов</a>.</p>
 
-<h2 id="zhk">ЖК, с которыми я работаю</h2>
-<p>У агентства есть договоры с этими застройщиками: ТрансСтройДевелопмент, СЗ ДСК, ГК Основа, Энергожилстрой, Экодевелопер Природа, Атолл (микрорайон Хороший) и Радченко (ЖК Багульник). Здесь я могу провести вас от выбора до ключей.</p>
+<h2 id="zhk">ЖК, с которыми мы работаем</h2>
+<p>У агентства есть договоры с этими застройщиками: ТрансСтройДевелопмент, СЗ ДСК, ГК Основа, Энергожилстрой, Экодевелопер Природа, Атолл (микрорайон Хороший) и Радченко (ЖК Багульник). Здесь мы проведём вас от выбора до ключей.</p>
 <div class="cards">{cards}</div>
 <p class="small">* Цены «от» взяты с сайтов застройщиков {CHECK}, по ЖК «Кенон Ривьера Парк», «Хороший» и «Багульник» по данным Циан на 17.12.2026. Дата проверки указана на странице каждого ЖК. Цены меняются, актуальную назову по телефону.</p>
 <p>Сравните ЖК между собой: <a href="/ceny-novostroek.html">цены на новостройки Читы в одной таблице</a>, <a href="/rayony.html">новостройки по районам</a>, <a href="/ipoteka.html">ипотека на новостройку</a>, <a href="/kak-kupit.html">как купить квартиру в новостройке по шагам</a>.</p>

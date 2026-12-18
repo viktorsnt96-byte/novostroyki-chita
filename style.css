@@ -24,6 +24,10 @@ h1{font-size:30px}h2{font-size:24px;margin-top:1.6em}h3{font-size:19px}
 .meta li{padding:2px 0}
 .small{font-size:13px;color:var(--muted)}
 .crumbs{margin:14px 0 0}
+.person{display:flex;flex-direction:column;align-items:flex-start}
+.person img{width:200px;height:240px;object-fit:cover;object-position:top;border-radius:12px;margin-bottom:12px;background:#fff}
+.person p{flex:1}
+.person .btn{margin-top:auto}
 table.t{width:100%;border-collapse:collapse;background:#fff;font-size:15px}
 table.t th,table.t td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
 .tw{overflow-x:auto}
