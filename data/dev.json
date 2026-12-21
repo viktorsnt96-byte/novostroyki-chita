@@ -1,0 +1,907 @@
+{
+ "errors": {},
+ "zhk": {
+  "dom-na-zabvo": {
+   "checked": "21.12.2026",
+   "houses": [
+    {
+     "completion": "2 кв. 2026",
+     "count": 3,
+     "house": "Дом на Забво",
+     "types": [
+      {
+       "area_max": 86.9,
+       "area_min": 86.9,
+       "count": 1,
+       "finishing": [
+        "предчистовая"
+       ],
+       "initial_min": null,
+       "monthly_min": 163233.45,
+       "price_min": 17336550.0,
+       "type": "2-комнатные"
+      },
+      {
+       "area_max": 154.3,
+       "area_min": 141.2,
+       "count": 2,
+       "finishing": [],
+       "initial_min": null,
+       "monthly_min": 286544.54,
+       "price_min": 30433062.0,
+       "type": "3-комнатные"
+      }
+     ]
+    }
+   ],
+   "promos": [],
+   "purchase": [
+    "ипотека",
+    "беспроцентная рассрочка от застройщика",
+    "сертификаты и субсидии",
+    "оплата наличными"
+   ],
+   "source": "zabvo.priroda.dev"
+  },
+  "panamasiti": {
+   "checked": "21.12.2026",
+   "houses": [
+    {
+     "completion": "1 кв. 2028",
+     "count": 57,
+     "house": "мкр. Северный, д. 69",
+     "types": [
+      {
+       "area_max": 49.0,
+       "area_min": 37.6,
+       "count": 36,
+       "finishing": [],
+       "initial_min": 2461504.0,
+       "monthly_min": null,
+       "price_min": 8461504.0,
+       "type": "1-комнатные"
+      },
+      {
+       "area_max": 76.4,
+       "area_min": 64.8,
+       "count": 20,
+       "finishing": [],
+       "initial_min": 3571200.0,
+       "monthly_min": null,
+       "price_min": 12571200.0,
+       "type": "2-комнатные"
+      },
+      {
+       "area_max": 96.3,
+       "area_min": 96.3,
+       "count": 1,
+       "finishing": [],
+       "initial_min": 9215145.0,
+       "monthly_min": null,
+       "price_min": 18215145.0,
+       "type": "3-комнатные"
+      }
+     ]
+    }
+   ],
+   "promos": [
+    "При покупке квартиры вы получаете скидку 3% и кладовую в комплекте! До 30.12.2026 г.",
+    "При покупке квартиры площадью 49,  64,8,  65,5 или 67,5 м2 вы получаете скидку 3% и подарочный сертификат номиналом 50 000 рублей на приобретение кладовой в своей секции.",
+    "Скидка 3% на все квартиры! До 30.12.2026 г."
+   ],
+   "purchase": [
+    "ипотека",
+    "рассрочка от застройщика",
+    "оплата наличными"
+   ],
+   "source": "skejs.ru"
+  },
+  "romanovsky": {
+   "checked": "21.12.2026",
+   "houses": [
+    {
+     "completion": "3 кв. 2026",
+     "count": 1,
+     "house": "дом №32",
+     "types": [
+      {
+       "area_max": 85.9,
+       "area_min": 85.9,
+       "count": 1,
+       "finishing": [],
+       "initial_min": 4744000.0,
+       "monthly_min": null,
+       "price_min": 13744000.0,
+       "type": "Евро-4 (кухня-гостиная и 3 спальни)"
+      }
+     ]
+    },
+    {
+     "completion": "4 кв. 2027",
+     "count": 22,
+     "house": "дом №25",
+     "types": [
+      {
+       "area_max": 45.3,
+       "area_min": 32.0,
+       "count": 14,
+       "finishing": [],
+       "initial_min": 1186704.0,
+       "monthly_min": null,
+       "price_min": 5904000.0,
+       "type": "1-комнатные"
+      },
+      {
+       "area_max": 69.0,
+       "area_min": 67.0,
+       "count": 8,
+       "finishing": [],
+       "initial_min": 5238200.0,
+       "monthly_min": null,
+       "price_min": 11238200.0,
+       "type": "2-комнатные"
+      }
+     ]
+    },
+    {
+     "completion": "1 кв. 2028",
+     "count": 112,
+     "house": "дом №35",
+     "types": [
+      {
+       "area_max": 34.2,
+       "area_min": 34.2,
+       "count": 7,
+       "finishing": [],
+       "initial_min": 1196110.8,
+       "monthly_min": null,
+       "price_min": 5950800.0,
+       "type": "Студии"
+      },
+      {
+       "area_max": 49.2,
+       "area_min": 35.3,
+       "count": 77,
+       "finishing": [],
+       "initial_min": 1241677.5,
+       "monthly_min": null,
+       "price_min": 6177500.0,
+       "type": "1-комнатные"
+      },
+      {
+       "area_max": 67.9,
+       "area_min": 65.6,
+       "count": 20,
+       "finishing": [],
+       "initial_min": 5088000.0,
+       "monthly_min": null,
+       "price_min": 11088000.0,
+       "type": "2-комнатные"
+      },
+      {
+       "area_max": 85.4,
+       "area_min": 85.4,
+       "count": 8,
+       "finishing": [],
+       "initial_min": 4920000.0,
+       "monthly_min": null,
+       "price_min": 13920000.0,
+       "type": "3-комнатные"
+      }
+     ]
+    },
+    {
+     "completion": "3 кв. 2028",
+     "count": 115,
+     "house": "дом №24",
+     "types": [
+      {
+       "area_max": 31.3,
+       "area_min": 31.3,
+       "count": 13,
+       "finishing": [],
+       "initial_min": 1100977.5,
+       "monthly_min": null,
+       "price_min": 5477500.0,
+       "type": "Студии"
+      },
+      {
+       "area_max": 42.6,
+       "area_min": 32.3,
+       "count": 71,
+       "finishing": [],
+       "initial_min": 1123167.9,
+       "monthly_min": null,
+       "price_min": 5587900.0,
+       "type": "1-комнатные"
+      },
+      {
+       "area_max": 48.2,
+       "area_min": 48.2,
+       "count": 15,
+       "finishing": [],
+       "initial_min": 2338600.0,
+       "monthly_min": null,
+       "price_min": 8338600.0,
+       "type": "2-комнатные"
+      },
+      {
+       "area_max": 73.2,
+       "area_min": 73.2,
+       "count": 16,
+       "finishing": [],
+       "initial_min": 2858400.0,
+       "monthly_min": null,
+       "price_min": 11858400.0,
+       "type": "3-комнатные"
+      }
+     ]
+    },
+    {
+     "completion": "4 кв. 2028",
+     "count": 81,
+     "house": "дом №36",
+     "types": [
+      {
+       "area_max": 45.5,
+       "area_min": 32.1,
+       "count": 55,
+       "finishing": [],
+       "initial_min": 1129117.5,
+       "monthly_min": null,
+       "price_min": 5617500.0,
+       "type": "1-комнатные"
+      },
+      {
+       "area_max": 69.1,
+       "area_min": 49.4,
+       "count": 24,
+       "finishing": [],
+       "initial_min": 2595600.0,
+       "monthly_min": null,
+       "price_min": 8595600.0,
+       "type": "2-комнатные"
+      },
+      {
+       "area_max": 75.1,
+       "area_min": 73.9,
+       "count": 2,
+       "finishing": [],
+       "initial_min": 2454500.0,
+       "monthly_min": null,
+       "price_min": 11454500.0,
+       "type": "3-комнатные"
+      }
+     ]
+    }
+   ],
+   "promos": [],
+   "purchase": [
+    "ипотека",
+    "рассрочка от застройщика",
+    "оплата наличными"
+   ],
+   "source": "skejs.ru"
+  },
+  "sensaciya": {
+   "checked": "21.12.2026",
+   "houses": [
+    {
+     "completion": null,
+     "count": 55,
+     "house": "корпус 2.1",
+     "types": [
+      {
+       "area_max": 44.53,
+       "area_min": 28.95,
+       "count": 34,
+       "finishing": [],
+       "initial_min": null,
+       "monthly_min": null,
+       "price_min": 6931498.0,
+       "type": "1-комнатные"
+      },
+      {
+       "area_max": 58.71,
+       "area_min": 42.56,
+       "count": 13,
+       "finishing": [],
+       "initial_min": null,
+       "monthly_min": null,
+       "price_min": 8746292.0,
+       "type": "Евро-2 (кухня-гостиная и спальня)"
+      },
+      {
+       "area_max": 58.7,
+       "area_min": 58.7,
+       "count": 4,
+       "finishing": [],
+       "initial_min": null,
+       "monthly_min": null,
+       "price_min": 11631111.0,
+       "type": "2-комнатные"
+      },
+      {
+       "area_max": 65.97,
+       "area_min": 65.97,
+       "count": 4,
+       "finishing": [],
+       "initial_min": null,
+       "monthly_min": null,
+       "price_min": 12866788.0,
+       "type": "Евро-3 (кухня-гостиная и 2 спальни)"
+      }
+     ]
+    },
+    {
+     "completion": null,
+     "count": 44,
+     "house": "корпус 2.2-2.3",
+     "types": [
+      {
+       "area_max": 43.5,
+       "area_min": 29.22,
+       "count": 19,
+       "finishing": [],
+       "initial_min": null,
+       "monthly_min": null,
+       "price_min": 6955967.0,
+       "type": "1-комнатные"
+      },
+      {
+       "area_max": 47.79,
+       "area_min": 44.85,
+       "count": 7,
+       "finishing": [],
+       "initial_min": null,
+       "monthly_min": null,
+       "price_min": 8903726.0,
+       "type": "Евро-2 (кухня-гостиная и спальня)"
+      },
+      {
+       "area_max": 58.83,
+       "area_min": 57.77,
+       "count": 13,
+       "finishing": [],
+       "initial_min": null,
+       "monthly_min": null,
+       "price_min": 10852411.0,
+       "type": "2-комнатные"
+      },
+      {
+       "area_max": 63.72,
+       "area_min": 63.72,
+       "count": 5,
+       "finishing": [],
+       "initial_min": null,
+       "monthly_min": null,
+       "price_min": 12354670.0,
+       "type": "Евро-3 (кухня-гостиная и 2 спальни)"
+      }
+     ]
+    },
+    {
+     "completion": null,
+     "count": 28,
+     "house": "корпус 3.1",
+     "types": [
+      {
+       "area_max": 43.5,
+       "area_min": 28.65,
+       "count": 15,
+       "finishing": [],
+       "initial_min": null,
+       "monthly_min": null,
+       "price_min": 6909090.0,
+       "type": "1-комнатные"
+      },
+      {
+       "area_max": 47.79,
+       "area_min": 44.85,
+       "count": 3,
+       "finishing": [],
+       "initial_min": null,
+       "monthly_min": null,
+       "price_min": 8955388.0,
+       "type": "Евро-2 (кухня-гостиная и спальня)"
+      },
+      {
+       "area_max": 58.75,
+       "area_min": 57.77,
+       "count": 8,
+       "finishing": [],
+       "initial_min": null,
+       "monthly_min": null,
+       "price_min": 11489937.0,
+       "type": "2-комнатные"
+      },
+      {
+       "area_max": 63.72,
+       "area_min": 63.72,
+       "count": 2,
+       "finishing": [],
+       "initial_min": null,
+       "monthly_min": null,
+       "price_min": 12530538.0,
+       "type": "Евро-3 (кухня-гостиная и 2 спальни)"
+      }
+     ]
+    }
+   ],
+   "promos": [],
+   "purchase": [],
+   "source": "zk-sensation.ru"
+  },
+  "serebryany-bor": {
+   "banks": {
+    "Базовая": [
+     "Сбер"
+    ],
+    "Военная": [
+     "ВТБ",
+     "Промсвязьбанк",
+     "Сбер"
+    ],
+    "Дальневосточная": [
+     "АТБ",
+     "ВТБ",
+     "Промсвязьбанк",
+     "Сбер",
+     "Совкомбанк"
+    ],
+    "Семейная": [
+     "АТБ",
+     "ВТБ",
+     "Промсвязьбанк",
+     "Сбер",
+     "Совкомбанк"
+    ]
+   },
+   "checked": "21.12.2026",
+   "houses": [
+    {
+     "completion": "4 кв. 2025",
+     "count": 3,
+     "house": "дом №2",
+     "types": [
+      {
+       "area_max": 58.78,
+       "area_min": 58.78,
+       "count": 3,
+       "finishing": [
+        "базовая (предчистовая)"
+       ],
+       "initial_min": null,
+       "monthly_min": null,
+       "price_min": 9639920.0,
+       "type": "2-комнатные"
+      }
+     ]
+    },
+    {
+     "completion": "4 кв. 2025",
+     "count": 16,
+     "house": "дом №3",
+     "types": [
+      {
+       "area_max": 58.78,
+       "area_min": 58.75,
+       "count": 16,
+       "finishing": [
+        "базовая (предчистовая)"
+       ],
+       "initial_min": null,
+       "monthly_min": null,
+       "price_min": 9635000.0,
+       "type": "2-комнатные"
+      }
+     ]
+    },
+    {
+     "completion": "4 кв. 2026",
+     "count": 7,
+     "house": "дом №4",
+     "types": [
+      {
+       "area_max": 58.15,
+       "area_min": 58.15,
+       "count": 6,
+       "finishing": [
+        "дизайнерский ремонт"
+       ],
+       "initial_min": null,
+       "monthly_min": null,
+       "price_min": 10583300.0,
+       "type": "2-комнатные"
+      },
+      {
+       "area_max": 74.69,
+       "area_min": 74.69,
+       "count": 1,
+       "finishing": [
+        "дизайнерский ремонт"
+       ],
+       "initial_min": null,
+       "monthly_min": null,
+       "price_min": 14041720.0,
+       "type": "3-комнатные"
+      }
+     ]
+    },
+    {
+     "completion": "4 кв. 2026",
+     "count": 14,
+     "house": "дом №7",
+     "types": [
+      {
+       "area_max": 59.03,
+       "area_min": 59.03,
+       "count": 6,
+       "finishing": [
+        "дизайнерский ремонт"
+       ],
+       "initial_min": null,
+       "monthly_min": null,
+       "price_min": 10743460.0,
+       "type": "2-комнатные"
+      },
+      {
+       "area_max": 77.04,
+       "area_min": 75.61,
+       "count": 8,
+       "finishing": [
+        "дизайнерский ремонт"
+       ],
+       "initial_min": null,
+       "monthly_min": null,
+       "price_min": 14214680.0,
+       "type": "3-комнатные"
+      }
+     ]
+    },
+    {
+     "completion": "4 кв. 2027",
+     "count": 34,
+     "house": "дом №5",
+     "types": [
+      {
+       "area_max": 27.1,
+       "area_min": 27.1,
+       "count": 7,
+       "finishing": [
+        "базовая (предчистовая)"
+       ],
+       "initial_min": null,
+       "monthly_min": null,
+       "price_min": 5257400.0,
+       "type": "1-комнатные"
+      },
+      {
+       "area_max": 43.3,
+       "area_min": 43.2,
+       "count": 14,
+       "finishing": [
+        "базовая (предчистовая)"
+       ],
+       "initial_min": null,
+       "monthly_min": null,
+       "price_min": 7862400.0,
+       "type": "2-комнатные"
+      },
+      {
+       "area_max": 74.9,
+       "area_min": 74.7,
+       "count": 13,
+       "finishing": [
+        "базовая (предчистовая)"
+       ],
+       "initial_min": null,
+       "monthly_min": null,
+       "price_min": 11802600.0,
+       "type": "3-комнатные"
+      }
+     ]
+    },
+    {
+     "completion": "4 кв. 2027",
+     "count": 41,
+     "house": "дом №6",
+     "types": [
+      {
+       "area_max": 27.1,
+       "area_min": 27.1,
+       "count": 3,
+       "finishing": [
+        "базовая (предчистовая)"
+       ],
+       "initial_min": null,
+       "monthly_min": null,
+       "price_min": 5257400.0,
+       "type": "1-комнатные"
+      },
+      {
+       "area_max": 59.1,
+       "area_min": 43.2,
+       "count": 29,
+       "finishing": [
+        "базовая (предчистовая)"
+       ],
+       "initial_min": null,
+       "monthly_min": null,
+       "price_min": 7862400.0,
+       "type": "2-комнатные"
+      },
+      {
+       "area_max": 74.9,
+       "area_min": 74.9,
+       "count": 9,
+       "finishing": [
+        "базовая (предчистовая)"
+       ],
+       "initial_min": null,
+       "monthly_min": null,
+       "price_min": 11834200.0,
+       "type": "3-комнатные"
+      }
+     ]
+    },
+    {
+     "completion": "3 кв. 2027",
+     "count": 89,
+     "house": "дом №1",
+     "types": [
+      {
+       "area_max": 60.04,
+       "area_min": 42.75,
+       "count": 55,
+       "finishing": [
+        "базовая (предчистовая)",
+        "дизайнерский ремонт"
+       ],
+       "initial_min": null,
+       "monthly_min": null,
+       "price_min": 7600000.0,
+       "type": "2-комнатные"
+      },
+      {
+       "area_max": 77.04,
+       "area_min": 67.09,
+       "count": 26,
+       "finishing": [
+        "базовая (предчистовая)",
+        "дизайнерский ремонт"
+       ],
+       "initial_min": null,
+       "monthly_min": null,
+       "price_min": 10700000.0,
+       "type": "3-комнатные"
+      },
+      {
+       "area_max": 92.97,
+       "area_min": 92.97,
+       "count": 1,
+       "finishing": [
+        "дизайнерский ремонт"
+       ],
+       "initial_min": null,
+       "monthly_min": null,
+       "price_min": 16200000.0,
+       "type": "4-комнатные"
+      },
+      {
+       "area_max": 177.97,
+       "area_min": 125.34,
+       "count": 7,
+       "finishing": [
+        "базовая (предчистовая)",
+        "дизайнерский ремонт"
+       ],
+       "initial_min": null,
+       "monthly_min": null,
+       "price_min": 21934500.0,
+       "type": "Двухуровневые"
+      }
+     ]
+    }
+   ],
+   "promos": [
+    "Для участников СВО: Каждый м² дешевле на 2 000–8 000 руб. Экономия от 84 980 до 600 960 руб.",
+    "150 000 руб. за м²: Квартиры в домах №2 и №3 с предчистовой отделкой по суперцене — 150 000 руб. за м². Выгода до 770 380 руб. Акция действует на квартиры площадью 58,69 м²; 58,75 м²; 58,78 м²; 59,26 м² до 12 июля 2026 года.",
+    "Квартиры с готовым ремонтом: Качественный дизайнерский ремонт «под ключ» с гарантией от застройщика. Сдача — в 4 квартале 2026 года."
+   ],
+   "purchase": [],
+   "reports": [
+    {
+     "date": "2026-07-25",
+     "house": 1,
+     "title": "Строительные работы июль 2026 дом №1"
+    },
+    {
+     "date": "2026-07-25",
+     "house": 2,
+     "title": "Строительные работы июль 2026 дом №2"
+    },
+    {
+     "date": "2026-07-25",
+     "house": 3,
+     "title": "Строительные работы июль 2026 дом №3"
+    },
+    {
+     "date": "2026-07-25",
+     "house": 4,
+     "title": "Строительные работы июль 2026 дом №4"
+    },
+    {
+     "date": "2026-07-25",
+     "house": 6,
+     "title": "Строительные работы июль 2026 дом №6"
+    },
+    {
+     "date": "2026-07-25",
+     "house": 7,
+     "title": "Строительные работы июль 2026 дом №7"
+    },
+    {
+     "date": "2026-06-25",
+     "house": 1,
+     "title": "Строительные работы июнь 2026 дом №1"
+    },
+    {
+     "date": "2026-01-25",
+     "house": 2,
+     "title": "Строительные работы январь 2026 дом №2"
+    },
+    {
+     "date": "2026-01-25",
+     "house": 3,
+     "title": "Строительные работы январь 2026 дом №3"
+    },
+    {
+     "date": "2026-01-25",
+     "house": 4,
+     "title": "Строительные работы январь 2026 дом №4"
+    },
+    {
+     "date": "2026-01-25",
+     "house": 7,
+     "title": "Строительные работы январь 2026 дом №7"
+    },
+    {
+     "date": "2025-11-25",
+     "house": 2,
+     "title": "Строительные работы ноябрь 2025 дом №2"
+    }
+   ],
+   "source": "borserebro.ru"
+  },
+  "solnechny-gorod": {
+   "checked": "21.12.2026",
+   "houses": [
+    {
+     "completion": "4 кв. 2026",
+     "count": 27,
+     "house": "первая очередь",
+     "types": [
+      {
+       "area_max": 63.52,
+       "area_min": 63.52,
+       "count": 2,
+       "finishing": [],
+       "initial_min": null,
+       "monthly_min": 41119.21,
+       "price_min": 14260000.0,
+       "type": "2-комнатные"
+      },
+      {
+       "area_max": 65.68,
+       "area_min": 65.68,
+       "count": 1,
+       "finishing": [
+        "предчистовая"
+       ],
+       "initial_min": null,
+       "monthly_min": 37169.92,
+       "price_min": 12890400.0,
+       "type": "Евро-3 (кухня-гостиная и 2 спальни)"
+      },
+      {
+       "area_max": 145.05,
+       "area_min": 78.06,
+       "count": 14,
+       "finishing": [],
+       "initial_min": null,
+       "monthly_min": 44123.51,
+       "price_min": 15301880.0,
+       "type": "3-комнатные"
+      },
+      {
+       "area_max": 126.3,
+       "area_min": 76.7,
+       "count": 10,
+       "finishing": [],
+       "initial_min": null,
+       "monthly_min": 42021.76,
+       "price_min": 14573000.0,
+       "type": "4-комнатные"
+      }
+     ]
+    },
+    {
+     "completion": "2 кв. 2029",
+     "count": 228,
+     "house": "2 очередь",
+     "types": [
+      {
+       "area_max": 40.5,
+       "area_min": 22.5,
+       "count": 11,
+       "finishing": [
+        "предчистовая"
+       ],
+       "initial_min": null,
+       "monthly_min": 15371.49,
+       "price_min": 5330780.0,
+       "type": "Студии"
+      },
+      {
+       "area_max": 50.8,
+       "area_min": 38.3,
+       "count": 95,
+       "finishing": [
+        "предчистовая"
+       ],
+       "initial_min": null,
+       "monthly_min": 21012.88,
+       "price_min": 7287193.0,
+       "type": "Евро-2 (кухня-гостиная и спальня)"
+      },
+      {
+       "area_max": 85.3,
+       "area_min": 46.4,
+       "count": 92,
+       "finishing": [
+        "предчистовая"
+       ],
+       "initial_min": null,
+       "monthly_min": 23949.91,
+       "price_min": 8305745.0,
+       "type": "Евро-3 (кухня-гостиная и 2 спальни)"
+      },
+      {
+       "area_max": 113.2,
+       "area_min": 72.8,
+       "count": 30,
+       "finishing": [
+        "предчистовая"
+       ],
+       "initial_min": null,
+       "monthly_min": 39871.63,
+       "price_min": 13827345.0,
+       "type": "Евро-4 (кухня-гостиная и 3 спальни)"
+      }
+     ]
+    }
+   ],
+   "promos": [],
+   "purchase": [
+    "ипотека",
+    "беспроцентная рассрочка от застройщика",
+    "сертификаты и субсидии",
+    "оплата наличными"
+   ],
+   "source": "sg.priroda.dev"
+  },
+  "tayozhny": {
+   "checked": "21.12.2026",
+   "houses": [],
+   "promos": [],
+   "purchase": [
+    "ипотека",
+    "беспроцентная рассрочка от застройщика",
+    "сертификаты и субсидии",
+    "оплата наличными"
+   ],
+   "source": "t.priroda.dev"
+  }
+ }
+}

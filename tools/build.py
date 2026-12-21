@@ -106,6 +106,8 @@ ZHK = [
          note="Большие квартиры в центре. По сайту застройщика сейчас в продаже 3 квартиры. Про срок на сайте застройщика написано по-разному: и «дом сдан», и «сдача 3 кв. 2026», поэтому точный статус дома уточним у застройщика и скажем на звонке."),
 ]
 
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dev_data.py"), encoding="utf-8").read())
+
 MAIN = [z for z in ZHK if not z.get("other")]
 
 def e(s): return html.escape(s, quote=True)
@@ -416,6 +418,13 @@ for z in ZHK:
         figs = "".join(f'<figure class="ph"><img src="/img/zhk/{z["slug"]}/{f}" alt="{e(alt)}" loading="lazy" width="720"><figcaption>{e(alt.rsplit(", планировка", 1)[0])}</figcaption></figure>' for f, alt in z["photos"])
         gallery = f'<h2>Планировки</h2><div class="gallery">{figs}</div>'
     others = "".join(f'<li><a href="/zhk/{o["slug"]}.html">ЖК «{e(o["name"])}»</a>, {e(o["district"])}</li>' for o in ZHK if o is not z)
+    subnav = ""
+    if z.get("dev_data") and z["dev_data"]["houses"]:
+        subnav = f"""<h2>Подробно о ЖК «{e(z['name'])}»</h2><div class="cards">
+<div class="card"><h3><a href="/zhk/{z['slug']}-planirovki.html">Планировки</a></h3><p>Все свободные планировки с площадями и ценами, по домам.</p></div>
+<div class="card"><h3><a href="/zhk/{z['slug']}-sroki-sdachi.html">Сроки сдачи</a></h3><p>Когда сдаётся каждый дом и где ещё есть квартиры.</p></div>
+<div class="card"><h3><a href="/zhk/{z['slug']}-ipoteka.html">Ипотека</a></h3><p>Первый взнос, программы и банки для покупки в ипотеку.</p></div>
+</div>"""
     body = f"""
 {crumbs_html([("Новостройки Читы", ""), ("ЖК «" + z['name'] + "»", "zhk/" + z['slug'] + ".html")])}
 <section class="hero solo">
@@ -436,6 +445,7 @@ for z in ZHK:
 {promo}
 {rows}
 {gallery}
+{subnav}
 <p>{e(z['note'])}</p>
 <p class="small">Данные на {z['checked']}. Перед сделкой сверяем их с проектной декларацией на наш.дом.рф. Это не официальный сайт застройщика.</p>
 {faq_html(zhk_faq(z), "Вопросы о ЖК «" + z['name'] + "»")}
@@ -473,11 +483,13 @@ page("politika.html", "Политика обработки персональн�
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "guides.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "extra.py"), encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "zhk_pages.py"), encoding="utf-8").read())
 
 open(os.path.join(OUT, "style.css"), "w", encoding="utf-8").write(CSS)
-urls = [""] + [f"zhk/{z['slug']}.html" for z in ZHK] + EXTRA + EXTRA2 + ["politika.html"]
+LASTMOD = _dt.datetime.strptime(CHECK, "%d.%m.%Y").strftime("%Y-%m-%d")
+urls = [""] + [f"zhk/{z['slug']}.html" for z in ZHK] + EXTRA + EXTRA2 + EXTRA3 + ["politika.html"]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
-     "".join(f"<url><loc>{DOMAIN}/{u}</loc><lastmod>2026-12-18</lastmod></url>\n" for u in urls) + "</urlset>\n"
+     "".join(f"<url><loc>{DOMAIN}/{u}</loc><lastmod>{LASTMOD}</lastmod></url>\n" for u in urls) + "</urlset>\n"
 open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(sm)
 open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 print("ok", len(urls))
