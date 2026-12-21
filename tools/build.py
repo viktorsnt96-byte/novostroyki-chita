@@ -12,6 +12,8 @@ DIR_NAME = "Стукова Оксана Яковлевна"
 DIR_PHONE_TXT = "+7 914 491-65-40"
 DIR_PHONE_TEL = "tel:+79144916540"
 GIS = "https://go.2gis.com/75IxS"
+YMAPS = "https://yandex.ru/maps/org/215051394780"
+ADDR = "Чита, ул. Бутина, 8А, офис 805"
 VK = "https://vk.com/nadezhny_vybor_chita"
 ORG = "ООО «Надёжный выбор», ИНН 7536174851, КПП 753601001, ОГРН 1197536001244"
 
@@ -250,7 +252,7 @@ def page(path, title, desc, body, schema=""):
 <p><b>Виктор Сенотрусов</b>, специалист по новостройкам, агентство недвижимости «Надёжный выбор», Чита.<br>
 Телефон: <a href="{PHONE_TEL}">{PHONE_TXT}</a>, звонки с 8:00 до 21:00 по Чите.<br>
 <b>{DIR_NAME}</b>, директор агентства: <a href="{DIR_PHONE_TEL}">{DIR_PHONE_TXT}</a>.<br>
-Подбор квартиры без комиссии: покупатель нам ничего не платит. <a href="{GIS}" rel="noopener" target="_blank">Мы в 2ГИС: адрес и отзывы</a> · <a href="{VK}" rel="noopener" target="_blank">Мы ВКонтакте</a></p>
+Подбор квартиры без комиссии: покупатель нам ничего не платит. Офис: {ADDR}. <a href="{YMAPS}" rel="noopener" target="_blank">Мы на Яндекс Картах</a> · <a href="{GIS}" rel="noopener" target="_blank">Мы в 2ГИС: адрес и отзывы</a> · <a href="{VK}" rel="noopener" target="_blank">Мы ВКонтакте</a></p>
 <p>{ORG}</p>
 <p>Не является официальным сайтом застройщика. Цены и сроки указаны справочно, актуальные условия уточняйте по телефону. Информация на сайте не является публичной офертой.</p>
 <p><a href="{R}index.html#zhk">Все ЖК</a> · <a href="{R}ceny-novostroek.html">Цены на новостройки</a> · <a href="{R}rayony.html">Новостройки по районам</a> · <a href="{R}ipoteka.html">Ипотека на новостройку</a> · <a href="{R}kak-kupit.html">Как купить квартиру в новостройке</a></p>
@@ -309,9 +311,9 @@ def faq_schema(faq=None):
 
 def org_schema():
     import json
-    d = {"@context":"https://schema.org","@type":"RealEstateAgent","name":"Виктор Сенотрусов, агентство недвижимости «Надёжный выбор»",
-         "telephone":"+79243735299","areaServed":"Чита","address":{"@type":"PostalAddress","addressLocality":"Чита","addressCountry":"RU"},
-         "openingHours":"Mo-Su 08:00-21:00","url":DOMAIN+"/","sameAs":[GIS,VK],
+    d = {"@context":"https://schema.org","@type":"RealEstateAgent","name":"Агентство недвижимости «Надёжный выбор»",
+         "telephone":"+79243735299","areaServed":"Чита","address":{"@type":"PostalAddress","streetAddress":"ул. Бутина, 8А, офис 805","addressLocality":"Чита","addressRegion":"Забайкальский край","addressCountry":"RU"},
+         "openingHours":"Mo-Su 08:00-21:00","url":DOMAIN+"/","sameAs":[YMAPS,GIS,VK],
          "employee":[{"@type":"Person","name":"Виктор Сенотрусов","jobTitle":"Специалист по новостройкам","telephone":"+79243735299"},
                      {"@type":"Person","name":DIR_NAME,"jobTitle":"Директор агентства","telephone":"+79144916540"}]}
     return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>'
@@ -373,7 +375,7 @@ index_body = f"""
 <h3>Виктор Сенотрусов</h3><p>Специалист по новостройкам, 7 лет в недвижимости. Поможет выбрать квартиру в любом ЖК города, провести просмотр, получить ипотеку и сопроводит сделку.</p>
 <a class="btn" href="{PHONE_TEL}">{PHONE_TXT}</a></div>
 </div>
-<p>Мы в 2ГИС: <a href="{GIS}" rel="noopener" target="_blank">адрес агентства и отзывы клиентов</a>.</p>
+<p>Офис агентства: {ADDR}. Отзывы клиентов: <a href="{YMAPS}" rel="noopener" target="_blank">на Яндекс Картах</a> и <a href="{GIS}" rel="noopener" target="_blank">в 2ГИС</a>.</p>
 
 <h2 id="zhk">ЖК, с которыми мы работаем</h2>
 <p>Проведём вас от выбора квартиры до ключей: подбор, просмотр, ипотека и сопровождение сделки под ключ.</p>
