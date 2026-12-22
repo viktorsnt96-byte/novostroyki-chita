@@ -315,7 +315,7 @@ def org_schema():
     import json
     d = {"@context":"https://schema.org","@type":"RealEstateAgent","name":"Агентство недвижимости «Надёжный выбор»",
          "telephone":"+79243735299","areaServed":"Чита","address":{"@type":"PostalAddress","streetAddress":"ул. Бутина, 8А, офис 805","addressLocality":"Чита","addressRegion":"Забайкальский край","addressCountry":"RU"},
-         "openingHours":"Mo-Su 10:00-18:00","url":DOMAIN+"/","sameAs":[YMAPS,GIS,VK],
+         "openingHours":"Mo-Fr 10:00-18:00","url":DOMAIN+"/","sameAs":[YMAPS,GIS,VK],
          "employee":[{"@type":"Person","name":"Виктор Сенотрусов","jobTitle":"Специалист по новостройкам","telephone":"+79243735299"},
                      {"@type":"Person","name":DIR_NAME,"jobTitle":"Директор агентства","telephone":"+79144916540"}]}
     return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>'
@@ -378,13 +378,13 @@ index_body = f"""
 <a class="btn" href="{PHONE_TEL}">{PHONE_TXT}</a></div>
 </div>
 <h2 id="ofis">Наш офис и награды</h2>
-<p>Приезжайте на консультацию в офис: {ADDR}. Офис работает с 10:00 до 18:00. Агентство «Надёжный выбор №1» — золотой партнёр Домклик (Сбер).</p>
+<p>Приезжайте на консультацию в офис: {ADDR}. Офис работает по будням с 10:00 до 18:00, суббота и воскресенье выходные. Агентство «Надёжный выбор №1» — золотой партнёр Домклик (Сбер), лидер программы лояльности Сбербанка и партнёр Россельхозбанка по ипотеке.</p>
 <div class="ofis-gal">
 <figure><img src="/img/office/komanda-s.jpg" alt="Сотрудники агентства недвижимости «Надёжный выбор» в офисе на Бутина, 8А" loading="lazy" width="450" height="600"><figcaption>Наша команда за работой</figcaption></figure>
 <figure><img src="/img/office/ofis-s.jpg" alt="Офис агентства недвижимости «Надёжный выбор», Чита" loading="lazy" width="450" height="600"><figcaption>Офис 805, 8 этаж</figcaption></figure>
 <figure><img src="/img/office/vhod-s.jpg" alt="Вход в офис агентства «Надёжный выбор», ул. Бутина, 8А" loading="lazy" width="450" height="600"><figcaption>Вход в офис</figcaption></figure>
 <figure><img src="/img/office/gramota-sber-2025-s.jpg" alt="Грамота Сбербанка агентству недвижимости «Надёжный выбор №1», 2025" loading="lazy" width="450" height="600"><figcaption>Грамота Сбербанка, 2025</figcaption></figure>
-<figure><img src="/img/office/domklik-zolotoy-2022-2-s.jpg" alt="Диплом Домклик «Золотой партнёр» агентству «Надёжный выбор №1»" loading="lazy" width="600" height="450"><figcaption>Домклик: золотой партнёр</figcaption></figure>
+<figure><img src="/img/office/steny-diplomy-s.jpg" alt="Дипломы Домклик, Сбербанка и Россельхозбанка агентству «Надёжный выбор №1»" loading="lazy" width="600" height="450"><figcaption>Дипломы и свидетельства партнёра банков</figcaption></figure>
 <figure><img src="/img/office/domklik-zolotoy-2022-4-s.jpg" alt="Диплом Домклик «Золотой партнёр» по итогам IV квартала 2022 года" loading="lazy" width="600" height="450"><figcaption>Домклик: золотой партнёр, IV квартал 2022</figcaption></figure>
 </div>
 <p>Офис агентства: {ADDR}. Отзывы клиентов: <a href="{YMAPS}" rel="noopener" target="_blank">на Яндекс Картах</a> и <a href="{GIS}" rel="noopener" target="_blank">в 2ГИС</a>.</p>
