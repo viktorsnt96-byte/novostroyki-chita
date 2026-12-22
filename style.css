@@ -83,5 +83,5 @@ footer b{color:#fff}footer a{color:#fff}
  .hero-grid{grid-template-columns:1fr 280px;align-items:center;padding:40px 40px}
  .cards{grid-template-columns:1fr 1fr}
 }
-@media(min-width:1000px){.cards:not(.team){grid-template-columns:1fr 1fr 1fr}.cards:has(>.card:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1000px){.cards{grid-template-columns:1fr 1fr 1fr}.cards:has(>.card:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

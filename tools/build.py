@@ -11,6 +11,8 @@ CHECK = "22.12.2026"
 DIR_NAME = "Стукова Оксана Яковлевна"
 DIR_PHONE_TXT = "+7 914 491-65-40"
 DIR_PHONE_TEL = "tel:+79144916540"
+DMITRY_PHONE_TXT = "+7 924 387-58-42"
+DMITRY_PHONE_TEL = "tel:+79243875842"
 GIS = "https://go.2gis.com/75IxS"
 YMAPS = "https://yandex.ru/maps/org/215051394780"
 ADDR = "Чита, ул. Бутина, 8А, офис 805"
@@ -263,7 +265,7 @@ footer b{color:#fff}footer a{color:#fff}
  .hero-grid{grid-template-columns:1fr 280px;align-items:center;padding:40px 40px}
  .cards{grid-template-columns:1fr 1fr}
 }
-@media(min-width:1000px){.cards:not(.team){grid-template-columns:1fr 1fr 1fr}.cards:has(>.card:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1000px){.cards{grid-template-columns:1fr 1fr 1fr}.cards:has(>.card:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 """
 
@@ -446,6 +448,9 @@ index_body = f"""
 <div class="card person"><img src="/img/viktor.jpg" alt="Виктор Сенотрусов, специалист по новостройкам" width="200" height="240">
 <h3>Виктор Сенотрусов</h3><p>Специалист по новостройкам, 7 лет в недвижимости. Поможет выбрать квартиру в любом ЖК города, провести просмотр, получить ипотеку и сопроводит сделку.</p>
 <a class="btn" href="{PHONE_TEL}">{PHONE_TXT}</a></div>
+<div class="card person"><img src="/img/dmitry.jpg" alt="Дмитрий Лоншаков, агент по недвижимости" width="200" height="240">
+<h3>Дмитрий Лоншаков</h3><p>Агент, 7 лет в недвижимости.</p>
+<a class="btn" href="{DMITRY_PHONE_TEL}">{DMITRY_PHONE_TXT}</a></div>
 </div>
 <h2 id="ofis">Наш офис и награды</h2>
 <p>Приезжайте на консультацию в офис: {ADDR}. Офис работает по будням с 10:00 до 18:00, суббота и воскресенье выходные. Агентство «Надёжный выбор №1» — золотой партнёр Домклик (Сбер), лидер программы лояльности Сбербанка и партнёр Россельхозбанка по ипотеке.</p>
