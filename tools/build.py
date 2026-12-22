@@ -15,6 +15,7 @@ GIS = "https://go.2gis.com/75IxS"
 YMAPS = "https://yandex.ru/maps/org/215051394780"
 ADDR = "Чита, ул. Бутина, 8А, офис 805"
 VK = "https://vk.com/nadezhny_vybor_chita"
+AVITO = "https://www.avito.ru/user/cb010ef18bc68a65067e3b23fd7bda2c/profile"
 ORG = "ООО «Надёжный выбор», ИНН 7536174851, КПП 753601001, ОГРН 1197536001244"
 
 # Источник цен: сайт застройщика (src="dev") или Циан (src="cian"), checked = дата проверки.
@@ -256,7 +257,7 @@ def page(path, title, desc, body, schema=""):
 <p><b>Виктор Сенотрусов</b>, специалист по новостройкам, агентство недвижимости «Надёжный выбор», Чита.<br>
 Телефон: <a href="{PHONE_TEL}">{PHONE_TXT}</a>, звонки с 8:00 до 21:00 по Чите.<br>
 <b>{DIR_NAME}</b>, директор агентства: <a href="{DIR_PHONE_TEL}">{DIR_PHONE_TXT}</a>.<br>
-Подбор квартиры без комиссии: покупатель нам ничего не платит. Офис: {ADDR}. <a href="{YMAPS}" rel="noopener" target="_blank">Мы на Яндекс Картах</a> · <a href="{GIS}" rel="noopener" target="_blank">Мы в 2ГИС: адрес и отзывы</a> · <a href="{VK}" rel="noopener" target="_blank">Мы ВКонтакте</a></p>
+Подбор квартиры без комиссии: покупатель нам ничего не платит. Офис: {ADDR}. <a href="{YMAPS}" rel="noopener" target="_blank">Мы на Яндекс Картах</a> · <a href="{GIS}" rel="noopener" target="_blank">Мы в 2ГИС: адрес и отзывы</a> · <a href="{VK}" rel="noopener" target="_blank">Мы ВКонтакте</a> · <a href="{AVITO}" rel="noopener" target="_blank">Мы на Авито</a></p>
 <p>{ORG}</p>
 <p>Не является официальным сайтом застройщика. Цены и сроки указаны справочно, актуальные условия уточняйте по телефону. Информация на сайте не является публичной офертой.</p>
 <p><a href="{R}index.html#zhk">Все ЖК</a> · <a href="{R}ceny-novostroek.html">Цены на новостройки</a> · <a href="{R}rayony.html">Новостройки по районам</a> · <a href="{R}ipoteka.html">Ипотека на новостройку</a> · <a href="{R}kak-kupit.html">Как купить квартиру в новостройке</a></p>
@@ -317,7 +318,7 @@ def org_schema():
     import json
     d = {"@context":"https://schema.org","@type":"RealEstateAgent","name":"Агентство недвижимости «Надёжный выбор»",
          "telephone":"+79243735299","areaServed":"Чита","address":{"@type":"PostalAddress","streetAddress":"ул. Бутина, 8А, офис 805","addressLocality":"Чита","addressRegion":"Забайкальский край","addressCountry":"RU"},
-         "openingHours":"Mo-Fr 10:00-18:00","url":DOMAIN+"/","sameAs":[YMAPS,GIS,VK],
+         "openingHours":"Mo-Fr 10:00-18:00","url":DOMAIN+"/","sameAs":[YMAPS,GIS,VK,AVITO],
          "employee":[{"@type":"Person","name":"Виктор Сенотрусов","jobTitle":"Специалист по новостройкам","telephone":"+79243735299"},
                      {"@type":"Person","name":DIR_NAME,"jobTitle":"Директор агентства","telephone":"+79144916540"}]}
     return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>'
@@ -359,7 +360,7 @@ index_body = f"""
 <ul class="meta" style="margin-bottom:16px"><li>✓ Поможем выбрать квартиру в любом ЖК города</li><li>✓ Все виды ипотеки: семейная, дальневосточная, военная, базовая</li><li>✓ Сопровождение сделки под ключ</li><li>✓ Материнский капитал и жилищные сертификаты</li></ul>
 <a class="btn" href="{PHONE_TEL}">Позвонить в агентство</a>
 <a class="btn-line" href="{PHONE_TEL}">{PHONE_TXT}</a>
-<p class="hours">Звонки с 8:00 до 21:00 по Чите · <a href="{GIS}" rel="noopener" target="_blank">мы в 2ГИС</a> · <a href="{VK}" rel="noopener" target="_blank">мы ВКонтакте</a></p>
+<p class="hours">Звонки с 8:00 до 21:00 по Чите · <a href="{GIS}" rel="noopener" target="_blank">мы в 2ГИС</a> · <a href="{VK}" rel="noopener" target="_blank">мы ВКонтакте</a> · <a href="{AVITO}" rel="noopener" target="_blank">наши объявления на Авито</a></p>
 </div><img class="hero-photo" src="/img/logo-light.png" alt="Агентство недвижимости «Надёжный выбор», Чита" width="260" height="108"></div></section>
 
 <h2>Без комиссии для покупателя</h2>
@@ -389,7 +390,7 @@ index_body = f"""
 <figure><img src="/img/office/steny-diplomy-s.jpg" alt="Дипломы Домклик, Сбербанка и Россельхозбанка агентству «Надёжный выбор №1»" loading="lazy" width="600" height="450"><figcaption>Дипломы и свидетельства партнёра банков</figcaption></figure>
 <figure><img src="/img/office/domklik-zolotoy-2022-4-s.jpg" alt="Диплом Домклик «Золотой партнёр» по итогам IV квартала 2022 года" loading="lazy" width="600" height="450"><figcaption>Домклик: золотой партнёр, IV квартал 2022</figcaption></figure>
 </div>
-<p>Офис агентства: {ADDR}. Отзывы клиентов: <a href="{YMAPS}" rel="noopener" target="_blank">на Яндекс Картах</a> и <a href="{GIS}" rel="noopener" target="_blank">в 2ГИС</a>.</p>
+<p>Офис агентства: {ADDR}. Отзывы клиентов: <a href="{YMAPS}" rel="noopener" target="_blank">на Яндекс Картах</a> и <a href="{GIS}" rel="noopener" target="_blank">в 2ГИС</a>. Наши объявления: <a href="{AVITO}" rel="noopener" target="_blank">профиль на Авито</a>.</p>
 
 <h2 id="zhk">ЖК, с которыми мы работаем</h2>
 <p>Проведём вас от выбора квартиры до ключей: подбор, просмотр, ипотека и сопровождение сделки под ключ.</p>
