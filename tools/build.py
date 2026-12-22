@@ -194,13 +194,13 @@ body{margin:0;font:17px/1.6 "Segoe UI",-apple-system,Roboto,Arial,sans-serif;col
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 600px at 85% -10%,rgba(152,50,49,.45),transparent 60%),radial-gradient(800px 700px at -10% 30%,rgba(5,65,94,.9),transparent 65%),radial-gradient(700px 500px at 110% 85%,rgba(5,65,94,.7),transparent 60%),linear-gradient(180deg,#04273a 0%,#021722 55%,#02121b 100%)}
 a{color:var(--link);text-underline-offset:3px;text-decoration-color:rgba(143,211,242,.45)}a:hover{color:#fff}
 img{max-width:100%;height:auto;display:block}
-.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.wrap{max-width:1760px;margin:0 auto;padding:0 clamp(16px,3.5vw,64px)}
 header.top{position:sticky;top:0;z-index:20;background:rgba(2,20,29,.55);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
 header.top img{width:140px}
 .phone-top{font-weight:800;text-decoration:none;white-space:nowrap;color:#fff;padding:8px 14px;border-radius:999px;background:var(--glass2);border:1px solid var(--line);font-size:16px}
 .phone-top:hover{background:var(--red)}
-h1,h2,h3{line-height:1.2;font-weight:800;margin:0 0 .5em;color:#fff;letter-spacing:-.01em}
+h1,h2,h3{line-height:1.2;overflow-wrap:break-word;font-weight:800;margin:0 0 .5em;color:#fff;letter-spacing:-.01em}
 h1{font-size:30px;text-shadow:0 2px 24px rgba(0,0,0,.45)}
 h2{font-size:26px;margin-top:2em;display:flex;align-items:center;gap:12px}
 h2::before{content:"";flex:0 0 6px;height:26px;border-radius:3px;background:linear-gradient(180deg,var(--red2),var(--red))}
@@ -232,6 +232,12 @@ main.wrap>p,main.wrap>ul,main.wrap>ol{max-width:860px}
 .card,details,.tw,main.wrap>ol.steps{background:var(--glass);border:1px solid var(--line);border-radius:18px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 20px 40px -24px rgba(0,0,0,.7)}
 .card{padding:18px;transition:transform .2s,border-color .2s,background .2s}
 .card:hover{transform:translateY(-3px);border-color:rgba(194,66,63,.55);background:var(--glass2)}
+.card.zhk{position:relative;display:flex;flex-direction:column}
+.card.zhk h3 a::after{content:"";position:absolute;inset:0;border-radius:18px}
+.card.zhk:hover h3 a{color:var(--link)}.card.zhk h3 a:focus-visible{outline:0}
+.card.zhk:focus-within{border-color:var(--link)}
+.card.zhk .more{margin-top:auto;padding-top:12px;color:var(--link);font-weight:700;font-size:15px}
+.card.zhk .more::after{content:" →"}
 .card h3 a{text-decoration:none;color:#fff}.card h3 a:hover{color:var(--link)}
 .card p{color:#cddbe4}
 .meta{margin:0;padding:0;list-style:none;font-size:15px;color:#cddbe4}
@@ -244,10 +250,14 @@ main.wrap>p,main.wrap>ul,main.wrap>ol{max-width:860px}
 .ph{margin:0}.ph img{width:100%;height:auto;border-radius:12px}
 .promo{border-color:rgba(220,70,70,.55)}
 .ph figcaption{font-size:13px;margin-top:6px;opacity:.85}
-.person{display:flex;flex-direction:column;align-items:flex-start}
-.person img{width:200px;height:240px;object-fit:cover;object-position:top;border-radius:14px;margin-bottom:14px;background:#fff;box-shadow:0 12px 30px -10px rgba(0,0,0,.6);border:1px solid var(--line)}
-.person p{flex:1}
-.person .btn{margin-top:auto}
+.menu{display:none}
+[id]{scroll-margin-top:96px}
+.faq,.blks{display:grid;grid-template-columns:minmax(0,1fr)}
+.person{display:grid;grid-template-columns:104px 1fr;column-gap:16px;grid-template-rows:auto 1fr auto;align-items:start}
+.person img{grid-row:1/4;width:100%;height:132px;object-fit:cover;object-position:top;border-radius:14px;background:#fff;box-shadow:0 12px 30px -10px rgba(0,0,0,.6);border:1px solid var(--line)}
+.person p{margin:0 0 14px;font-size:16px;line-height:1.5}
+.person .btn{justify-self:start;padding:12px 16px;font-size:17px;white-space:nowrap}
+@media(max-width:379px){h1{font-size:26px}.person{grid-template-columns:72px 1fr;column-gap:12px}.person img{height:92px}.person .btn{padding:11px 12px;font-size:15px}}
 .tw{overflow-x:auto;padding:0}
 table.t{width:100%;min-width:620px;border-collapse:collapse;font-size:15px}
 table.t td[rowspan]{border-right:1px solid var(--line)}
@@ -282,6 +292,32 @@ footer b{color:#fff}footer a{color:#fff}
  .cards{grid-template-columns:1fr 1fr}
 }
 @media(min-width:1000px){.cards{grid-template-columns:1fr 1fr 1fr}.cards:has(>.card:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}}
+@media(min-width:760px) and (max-width:1099px){.team{grid-template-columns:1fr}}
+@media(min-width:1000px) and (max-width:1359px){.zhk-list>.card:last-child:nth-child(3n+1){grid-column:1/-1}}
+@media(min-width:1000px){
+ .menu{display:flex;gap:clamp(16px,2vw,34px);margin:0 auto}
+ .menu a{color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:8px 0}.menu a:hover{color:var(--link)}
+ .faq{grid-template-columns:1fr 1fr;column-gap:16px;align-items:start}
+ .blks{grid-template-columns:1fr 1fr;column-gap:20px}
+ .blks>section{display:flex;flex-direction:column}.blks>section>.card{flex:1}
+ .blks>section:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media(min-width:1200px){
+ h1{font-size:54px}h2{font-size:30px}
+ main.wrap>p,main.wrap>ul,main.wrap>ol{max-width:1100px}
+ .hero-grid.has-photo{padding:64px 64px 52px!important}
+ .hero.solo.has-photo{padding:64px!important;min-height:460px}
+ .has-photo .hero-txt,.hero.solo.has-photo>:not(.hero-img){max-width:640px}
+ .person{grid-template-columns:130px 1fr;column-gap:18px}.person img{height:164px}
+ .ofis-gal{grid-template-columns:repeat(6,1fr)}.ofis-gal img{height:300px}
+ .gallery{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.gallery .ph{max-width:420px}
+ main.wrap>ol.steps{max-width:none;padding:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;list-style:none;counter-reset:s}
+ ol.steps li{margin:0;padding:18px;background:var(--glass);border:1px solid var(--line);border-radius:18px;counter-increment:s}
+ ol.steps li::before{content:counter(s);display:block;font-size:30px;line-height:1.1;font-weight:800;color:var(--red2);margin-bottom:8px}
+ footer p{max-width:1300px}
+}
+@media(min-width:1500px){.person{grid-template-columns:170px 1fr;column-gap:20px}.person img{height:214px}}
+@media(min-width:1360px){.zhk-list{grid-template-columns:repeat(5,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 """
 
@@ -332,6 +368,7 @@ def page(path, title, desc, body, schema="", og="img/og-2.jpg"):
 {METRIKA}
 </head><body>
 <header class="top"><div class="wrap"><a href="{R}index.html"><img src="{R}img/logo-light.png" alt="Надёжный выбор, агентство недвижимости" width="160" height="66"></a>
+<nav class="menu" aria-label="Разделы сайта"><a href="{R}index.html#zhk">Все ЖК</a><a href="{R}ceny-novostroek.html">Цены</a><a href="{R}rayony.html">Районы</a><a href="{R}ipoteka.html">Ипотека</a><a href="{R}index.html#komanda">Команда</a><a href="{R}index.html#ofis">Офис</a></nav>
 <a class="phone-top" href="{PHONE_TEL}">{PHONE_TXT}</a></div></header>
 <main class="wrap">
 {body}
@@ -362,8 +399,8 @@ def zhk_card(z):
         price = f"<li>{e(z['soldout'])}</li>"
     else:
         price = "<li>Цена: уточняем у застройщика</li>"
-    return f"""<div class="card"><h3><a href="/zhk/{z['slug']}.html">ЖК «{e(z['name'])}»</a></h3>
-<ul class="meta"><li>Застройщик: {e(z['dev'])}</li><li>{e(z['district'])}, {e(z['addr'])}</li><li>Сдача: {e(z['term'])}</li>{price}</ul></div>"""
+    return f"""<div class="card zhk"><h3><a href="/zhk/{z['slug']}.html">ЖК «{e(z['name'])}»</a></h3>
+<ul class="meta"><li>Застройщик: {e(z['dev'])}</li><li>{e(z['district'])}, {e(z['addr'])}</li><li>Сдача: {e(z['term'])}</li>{price}</ul><span class="more" aria-hidden="true">Подробнее о ЖК</span></div>"""
 
 HOW = """<h2 id="kak">Как мы работаем</h2>
 <ol class="steps">
@@ -377,7 +414,7 @@ HOW = """<h2 id="kak">Как мы работаем</h2>
 
 FAQ = [
  ("Сколько стоят ваши услуги?", "Подбор квартиры и сопровождение сделки под ключ без комиссии: покупатель нам ничего не платит."),
- ("Можно ли купить квартиру в ЖК, которого нет в списке?", "Да. Директор агентства Оксана Яковлевна Стукова и специалист Виктор Сенотрусов поможемт выбрать квартиру в любом ЖК Читы. Позвоните и назовите ЖК, который вам интересен."),
+ ("Можно ли купить квартиру в ЖК, которого нет в списке?", "Да. Директор агентства Оксана Яковлевна Стукова и специалист Виктор Сенотрусов помогут выбрать квартиру в любом ЖК Читы. Позвоните и назовите ЖК, который вам интересен."),
  ("Можно ли купить в ипотеку: семейную, дальневосточную, военную?", "Да, мы работаем со всеми видами ипотеки и помогаем получить одобрение: подготовить документы, выбрать банк, подать заявки. Условия программ меняются, поэтому на звонке расскажем, какие действуют сейчас и какие ЖК под них подходят. Решение об одобрении принимает банк."),
  ("Можно ли купить по сертификату?", "Да, мы работаем со всеми видами сертификатов: материнский капитал, жилищные сертификаты для военных, молодых семей и переселенцев, региональные выплаты. Расскажем, как направить сертификат на покупку квартиры в новостройке."),
  ("Можно ли использовать материнский капитал?", "Да, материнский капитал можно направить на первый взнос или на погашение ипотеки. Расскажем, как это оформить при покупке в новостройке."),
@@ -389,7 +426,7 @@ FAQ = [
 
 def faq_html(faq=None, title="Ответы на вопросы"):
     items = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in (faq or FAQ))
-    return f'<h2 id="voprosy">{e(title)}</h2>{items}'
+    return f'<h2 id="voprosy">{e(title)}</h2><div class="faq">{items}</div>'
 
 def faq_schema(faq=None):
     import json
@@ -456,6 +493,12 @@ index_body = f"""
 <div class="card"><h3>Любой ЖК Читы</h3><p>Поможем выбрать квартиру в любом ЖК города. Назовите, какой вам интересен.</p></div>
 </div>
 
+<h2 id="zhk">ЖК, с которыми мы работаем</h2>
+<p>Проведём вас от выбора квартиры до ключей: подбор, просмотр, ипотека и сопровождение сделки под ключ.</p>
+<div class="cards zhk-list">{cards}</div>
+<p class="small">Цены меняются, актуальную назовём по телефону.</p>
+<p>Сравните ЖК между собой: <a href="/ceny-novostroek.html">цены на новостройки Читы в одной таблице</a>, <a href="/rayony.html">новостройки по районам</a>, <a href="/ipoteka.html">ипотека на новостройку</a>, <a href="/kak-kupit.html">как купить квартиру в новостройке по шагам</a>.</p>
+<p>Квартиры по типу: <a href="/studii-chita.html">студии</a>, <a href="/odnokomnatnye-chita.html">1-комнатные</a>, <a href="/dvuhkomnatnye-chita.html">2-комнатные</a>, <a href="/trehkomnatnye-chita.html">3-комнатные</a>. Покупка: <a href="/semeynaya-ipoteka-chita.html">семейная ипотека</a>, <a href="/dalnevostochnaya-ipoteka-chita.html">дальневосточная ипотека</a>, <a href="/voennaya-ipoteka-chita.html">военная ипотека</a>, <a href="/matkapital-novostroyka-chita.html">материнский капитал</a>, <a href="/pereezd-v-chitu.html">переезд в Читу</a>. Полезное: <a href="/dokumenty-dlya-ipoteki-chita.html">документы для ипотеки</a>, <a href="/nalogovyy-vychet-kvartira-chita.html">налоговый вычет</a>, <a href="/priemka-kvartiry-novostroyka-chita.html">приёмка квартиры</a>. По сроку сдачи: <a href="/novostroyki-chita-sdacha-2026.html">2026</a>, <a href="/novostroyki-chita-sdacha-2027.html">2027</a>, <a href="/novostroyki-chita-sdacha-2028.html">2028</a>. По бюджету: <a href="/kvartiry-chita-do-6-mln.html">до 6 млн</a>, <a href="/kvartiry-chita-do-8-mln.html">до 8 млн</a>, <a href="/kvartiry-chita-do-10-mln.html">до 10 млн</a>. <a href="/zastroyshchiki-chity.html">Застройщики Читы</a>. Хотите свой дом: <a href="/doma-pod-chitoy.html">новые дома с участком под Читой</a>.</p>
 <h2 id="komanda">Кто вам поможет</h2>
 <div class="cards team">
 <div class="card person"><img src="/img/oksana.jpg" alt="{DIR_NAME}, директор агентства недвижимости «Надёжный выбор»" width="200" height="240">
@@ -468,6 +511,14 @@ index_body = f"""
 <h3>Дмитрий Лоншаков</h3><p>Специалист по новостройкам, 7 лет в недвижимости. Поможет выбрать квартиру в любом ЖК города, провести просмотр, получить ипотеку и сопроводит сделку.</p>
 <a class="btn" href="{DMITRY_PHONE_TEL}">{DMITRY_PHONE_TXT}</a></div>
 </div>
+{HOW}
+{faq_html()}
+<h2>Позвоните, если</h2>
+<ul><li>выбираете между несколькими ЖК и не понимаете, чем они отличаются;</li>
+<li>хотите купить в семейную, дальневосточную или военную ипотеку;</li>
+<li>переезжаете в Читу из другого города и не можете приехать на все просмотры.</li></ul>
+<p><a class="btn" href="{PHONE_TEL}">Позвонить в агентство</a></p>
+
 <h2 id="ofis">Наш офис и награды</h2>
 <p>Приезжайте на консультацию в офис: {ADDR}. Офис работает по будням с 10:00 до 18:00, суббота и воскресенье выходные. Агентство «Надёжный выбор №1» — золотой партнёр Домклик (Сбер), лидер программы лояльности Сбербанка и партнёр Россельхозбанка по ипотеке.</p>
 <div class="ofis-gal">
@@ -479,20 +530,6 @@ index_body = f"""
 <figure><img src="/img/office/domklik-zolotoy-2022-4-s.jpg" alt="Диплом Домклик «Золотой партнёр» по итогам IV квартала 2022 года" loading="lazy" width="600" height="450"><figcaption>Домклик: золотой партнёр, IV квартал 2022</figcaption></figure>
 </div>
 <p>Офис агентства: {ADDR}. Отзывы клиентов: <a href="{YMAPS}" rel="noopener" target="_blank">на Яндекс Картах</a> и <a href="{GIS}" rel="noopener" target="_blank">в 2ГИС</a>. Наши объявления: <a href="{AVITO}" rel="noopener" target="_blank">профиль на Авито</a>.</p>
-
-<h2 id="zhk">ЖК, с которыми мы работаем</h2>
-<p>Проведём вас от выбора квартиры до ключей: подбор, просмотр, ипотека и сопровождение сделки под ключ.</p>
-<div class="cards">{cards}</div>
-<p class="small">Цены меняются, актуальную назовём по телефону.</p>
-<p>Сравните ЖК между собой: <a href="/ceny-novostroek.html">цены на новостройки Читы в одной таблице</a>, <a href="/rayony.html">новостройки по районам</a>, <a href="/ipoteka.html">ипотека на новостройку</a>, <a href="/kak-kupit.html">как купить квартиру в новостройке по шагам</a>.</p>
-<p>Квартиры по типу: <a href="/studii-chita.html">студии</a>, <a href="/odnokomnatnye-chita.html">1-комнатные</a>, <a href="/dvuhkomnatnye-chita.html">2-комнатные</a>, <a href="/trehkomnatnye-chita.html">3-комнатные</a>. Покупка: <a href="/semeynaya-ipoteka-chita.html">семейная ипотека</a>, <a href="/dalnevostochnaya-ipoteka-chita.html">дальневосточная ипотека</a>, <a href="/voennaya-ipoteka-chita.html">военная ипотека</a>, <a href="/matkapital-novostroyka-chita.html">материнский капитал</a>, <a href="/pereezd-v-chitu.html">переезд в Читу</a>. Полезное: <a href="/dokumenty-dlya-ipoteki-chita.html">документы для ипотеки</a>, <a href="/nalogovyy-vychet-kvartira-chita.html">налоговый вычет</a>, <a href="/priemka-kvartiry-novostroyka-chita.html">приёмка квартиры</a>. По сроку сдачи: <a href="/novostroyki-chita-sdacha-2026.html">2026</a>, <a href="/novostroyki-chita-sdacha-2027.html">2027</a>, <a href="/novostroyki-chita-sdacha-2028.html">2028</a>. По бюджету: <a href="/kvartiry-chita-do-6-mln.html">до 6 млн</a>, <a href="/kvartiry-chita-do-8-mln.html">до 8 млн</a>, <a href="/kvartiry-chita-do-10-mln.html">до 10 млн</a>. <a href="/zastroyshchiki-chity.html">Застройщики Читы</a>. Хотите свой дом: <a href="/doma-pod-chitoy.html">новые дома с участком под Читой</a>.</p>
-{HOW}
-{faq_html()}
-<h2>Позвоните, если</h2>
-<ul><li>выбираете между несколькими ЖК и не понимаете, чем они отличаются;</li>
-<li>хотите купить в семейную, дальневосточную или военную ипотеку;</li>
-<li>переезжаете в Читу из другого города и не можете приехать на все просмотры.</li></ul>
-<p><a class="btn" href="{PHONE_TEL}">Позвонить в агентство</a></p>
 """
 page("index.html", "Новостройки Читы: цены, ЖК, подбор квартиры бесплатно",
      "Подбор квартиры в новостройках Читы без комиссии: Кенон Ривьера Парк, Серебряный бор, Хороший, Багульник, Романовский и другие ЖК. Все виды ипотеки и сертификатов. +7 924 373-52-99.",
@@ -540,16 +577,15 @@ for z in ZHK:
 <a class="btn-line" href="{PHONE_TEL}">{PHONE_TXT}</a>
 <p class="hours">Звонки с 8:00 до 21:00 по Чите</p>
 </section>
-<h2>Коротко о ЖК</h2>
+<div class="blks"><section><h2>Коротко о ЖК</h2>
 <div class="card"><ul class="meta">
 <li>Застройщик: {e(z['dev'])}</li>
 <li>Адрес: Чита, {e(z['district'])}, {e(z['addr'])}</li>
 <li>Срок сдачи: {e(z['term'])}</li>
 <li>Цена: {price}</li>
 <li>Отделка, планировки и свободные квартиры: уточняем у застройщика под ваш запрос</li>
-</ul></div>
-{promo}{facts}
-{rows}{flats}
+</ul></div></section>
+{"".join(f"<section>{b}</section>" for b in (promo, facts, rows, flats) if b)}</div>
 {views}{gallery}
 <p>{e(z['note'])}</p>
 <p class="small">Данные на {z['checked']}. Перед сделкой сверяем их с проектной декларацией на наш.дом.рф. Это не официальный сайт застройщика.</p>
