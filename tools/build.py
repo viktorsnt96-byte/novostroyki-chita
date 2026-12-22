@@ -178,12 +178,18 @@ MAIN = [z for z in ZHK if not z.get("other")]
 
 def e(s): return html.escape(s, quote=True)
 
+# ЖК с настоящим видом: фото на первом экране img/hero/<slug>.jpg и превью ссылки img/og/<slug>.jpg
+ZHK_VIEW = {"solnechny-gorod", "serebryany-bor", "kenon-riviera-park", "panamasiti", "romanovsky", "sensaciya"}
+
+def hero_photo(name, alt, ai=False):
+    note = "ИИ" if ai else "Визуализация застройщика"
+    return f'<div class="hero-img"><img src="/img/hero/{name}.jpg" alt="{e(alt)}" fetchpriority="high"><span>{note}</span></div>'
+
 CSS = """
 :root{--blue:#05415E;--red:#983231;--red2:#c2423f;--ink:#02141d;--text:#e6eef3;--muted:#a3b9c7;--link:#8fd3f2;--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.1);--line:rgba(255,255,255,.12)}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;background:var(--ink);scroll-behavior:smooth}
 body{margin:0;font:17px/1.6 "Segoe UI",-apple-system,Roboto,Arial,sans-serif;color:var(--text);background:transparent;padding-bottom:84px;position:relative;min-height:100vh}
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 600px at 85% -10%,rgba(152,50,49,.45),transparent 60%),radial-gradient(800px 700px at -10% 30%,rgba(5,65,94,.9),transparent 65%),radial-gradient(700px 500px at 110% 85%,rgba(5,65,94,.7),transparent 60%),linear-gradient(180deg,#04273a 0%,#021722 55%,#02121b 100%)}
-body::after{content:"";position:absolute;left:0;right:0;top:0;height:640px;z-index:-1;background:url(img/city.svg) center bottom/cover no-repeat;opacity:.9;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 35%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 35%,#000 70%,transparent 100%);pointer-events:none}
 a{color:var(--link);text-underline-offset:3px;text-decoration-color:rgba(143,211,242,.45)}a:hover{color:#fff}
 img{max-width:100%;height:auto;display:block}
 .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
@@ -203,6 +209,16 @@ main.wrap>p,main.wrap>ul,main.wrap>ol{max-width:860px}
 .hero>h1,.hero>.lead,.hero>.btn,.hero>.btn-line,.hero>.hours,.hero>.card{position:relative}
 .hero .lead{font-size:17px;color:#d3e1ea;margin:0 0 18px}
 .hero .meta li{padding:4px 0}
+.has-photo{position:relative;overflow:hidden;background:#05263a!important;padding-top:0!important}
+.has-photo>*{position:relative}
+.has-photo .hero-img{margin:0 -20px 20px;height:220px}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:75% 50%}
+.hero-img span{position:absolute;right:10px;bottom:8px;font-size:12px;line-height:1.3;color:#fff;background:rgba(3,38,57,.7);padding:3px 8px;border-radius:6px}
+@media(min-width:800px){.hero-grid.has-photo{display:block;padding:44px 44px 36px!important}.hero.solo.has-photo{padding-top:44px!important}
+.has-photo .hero-img{position:absolute;inset:0 0 0 auto;width:66%;height:auto;margin:0}
+.has-photo .hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#05263a 0,rgba(5,38,58,.82) 22%,rgba(5,38,58,0) 58%)}
+.hero-img span{z-index:1}.hero-grid .hero-img img{object-position:97% 50%}
+.has-photo .hero-txt,.hero.solo.has-photo>:not(.hero-img){max-width:540px}}
 .hero-photo{max-width:260px;justify-self:center;filter:drop-shadow(0 8px 30px rgba(0,0,0,.5))}
 .btn{display:inline-block;background:linear-gradient(135deg,var(--red2),var(--red));color:#fff;font-weight:800;text-decoration:none;padding:15px 24px;border-radius:14px;font-size:18px;box-shadow:0 10px 30px -8px rgba(194,66,63,.7),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .15s,box-shadow .15s}
 .btn:hover{color:#fff;transform:translateY(-2px);box-shadow:0 14px 36px -8px rgba(194,66,63,.9),inset 0 1px 0 rgba(255,255,255,.25)}
@@ -287,7 +303,7 @@ ym(ID, 'init', {ssr:true, webvisor:true, clickmap:true, accurateTrackBounce:true
 <noscript><div><img src="https://mc.yandex.ru/watch/ID" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->""".replace("ID", METRIKA_ID)
 
-def page(path, title, desc, body, schema=""):
+def page(path, title, desc, body, schema="", og="img/og-2.jpg"):
     R = "../" * path.count("/")
     body = body.replace('href="/', 'href="' + R).replace('src="/', 'src="' + R)
     canon = DOMAIN + "/" + (path if path != "index.html" else "")
@@ -301,7 +317,7 @@ def page(path, title, desc, body, schema=""):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{DOMAIN}/img/og-2.jpg">
+<meta property="og:image" content="{DOMAIN}/{og}">
 <meta property="og:locale" content="ru_RU">
 <link rel="canonical" href="{canon}">
 <link rel="stylesheet" href="{R}style.css">
@@ -421,14 +437,14 @@ def zhk_faq(z):
 # Главная
 cards = "".join(zhk_card(z) for z in MAIN)
 index_body = f"""
-<section class="hero"><div class="hero-grid"><div>
+<section class="hero"><div class="hero-grid has-photo">{hero_photo("gostinaya", "Гостиная с видом на вечерний город, иллюстрация", True)}<div class="hero-txt">
 <h1>Новостройки Читы: подбор квартиры без комиссии</h1>
 <p class="lead">Агентство недвижимости «Надёжный выбор». Подберём ЖК и квартиру под ваш бюджет, поможем получить одобрение ипотеки, работаем со всеми видами сертификатов и сопроводим сделку под ключ. Покупатель нам ничего не платит.</p>
 <ul class="meta" style="margin-bottom:16px"><li>✓ Поможем выбрать квартиру в любом ЖК города</li><li>✓ Все виды ипотеки: семейная, дальневосточная, военная, базовая</li><li>✓ Сопровождение сделки под ключ</li><li>✓ Материнский капитал и жилищные сертификаты</li></ul>
 <a class="btn" href="{PHONE_TEL}">Позвонить в агентство</a>
 <a class="btn-line" href="{PHONE_TEL}">{PHONE_TXT}</a>
 <p class="hours">Звонки с 8:00 до 21:00 по Чите · <a href="{GIS}" rel="noopener" target="_blank">мы в 2ГИС</a> · <a href="{VK}" rel="noopener" target="_blank">мы ВКонтакте</a> · <a href="{AVITO}" rel="noopener" target="_blank">наши объявления на Авито</a></p>
-</div><img class="hero-photo" src="/img/logo-light.png" alt="Агентство недвижимости «Надёжный выбор», Чита" width="260" height="108"></div></section>
+</div></div></section>
 
 <h2>Без комиссии для покупателя</h2>
 <div class="cards">
@@ -512,7 +528,7 @@ for z in ZHK:
     others = "".join(f'<li><a href="/zhk/{o["slug"]}.html">ЖК «{e(o["name"])}»</a>, {e(o["district"])}</li>' for o in ZHK if o is not z)
     body = f"""
 {crumbs_html([("Новостройки Читы", ""), ("ЖК «" + z['name'] + "»", "zhk/" + z['slug'] + ".html")])}
-<section class="hero solo">
+<section class="hero solo{' has-photo' if z['slug'] in ZHK_VIEW else ''}">{hero_photo(z['slug'], "ЖК «" + z['name'] + "», визуализация застройщика") if z['slug'] in ZHK_VIEW else ''}
 <h1>ЖК «{e(z['name'])}», Чита</h1>
 <p class="lead">Поможем выбрать квартиру в ЖК «{e(z['name'])}», получить ипотеку и сопроводим сделку под ключ. Без комиссии: покупатель нам ничего не платит.</p>
 <a class="btn" href="{PHONE_TEL}">Позвонить в агентство</a>
@@ -540,7 +556,8 @@ for z in ZHK:
 """
     page(f"zhk/{z['slug']}.html", f"ЖК «{z['name']}» в Чите: цены, сроки, помощь в покупке",
          f"ЖК «{z['name']}», {z['district']}, сдача {z['term'].split(';')[0]}. Подбор квартиры, ипотека и сопровождение сделки под ключ без комиссии.", body,
-         faq_schema(zhk_faq(z)) + crumbs_schema([("Новостройки Читы", ""), ("ЖК «" + z['name'] + "»", "zhk/" + z['slug'] + ".html")]))
+         faq_schema(zhk_faq(z)) + crumbs_schema([("Новостройки Читы", ""), ("ЖК «" + z['name'] + "»", "zhk/" + z['slug'] + ".html")]),
+         og=f"img/og/{z['slug']}.jpg" if z['slug'] in ZHK_VIEW else "img/og-2.jpg")
 
 # Политика
 pol = f"""
