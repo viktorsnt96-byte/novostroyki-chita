@@ -301,7 +301,7 @@ def page(path, title, desc, body, schema=""):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{DOMAIN}/img/og.jpg">
+<meta property="og:image" content="{DOMAIN}/img/og-2.jpg">
 <meta property="og:locale" content="ru_RU">
 <link rel="canonical" href="{canon}">
 <link rel="stylesheet" href="{R}style.css">
