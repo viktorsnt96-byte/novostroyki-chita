@@ -4,11 +4,12 @@ on:
   push:
     branches: [main]
     paths: ['**.html', 'sitemap.xml']
+  workflow_dispatch:
 jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Подождать публикации GitHub Pages
         run: sleep 90
       - name: Отправить адреса в IndexNow
@@ -16,4 +17,4 @@ jobs:
           KEY=3a39690ba5e00cc3a620659eac0c180e
           URLS=$(grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//' | python3 -c 'import sys,json;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
           BODY=$(printf '{"host":"novostroyki-chita.ru","key":"%s","keyLocation":"https://novostroyki-chita.ru/%s.txt","urlList":%s}' "$KEY" "$KEY" "$URLS")
-          curl -sS -o /dev/null -w 'yandex: %{http_code}\n' -X POST https://yandex.com/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$BODY"
+          curl -sS --http1.1 --retry 4 --retry-delay 15 --retry-all-errors --max-time 60 -o /dev/null -w 'yandex: %{http_code}\n' -X POST https://yandex.com/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$BODY"
