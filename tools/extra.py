@@ -272,7 +272,7 @@ def _years(term):
 
 YEAR_PAGES = []
 for year in (2026, 2027, 2028):
-    zs = [z for z in ZHK if year in _years(z["term"])]
+    zs = [z for z in ZHK if year in (z.get("years") or _years(z["term"]))]
     if not zs:
         continue
     path = f"novostroyki-chita-sdacha-{year}.html"
