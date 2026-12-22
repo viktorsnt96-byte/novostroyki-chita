@@ -240,6 +240,8 @@ def page(path, title, desc, body, schema=""):
 <link rel="canonical" href="{canon}">
 <link rel="stylesheet" href="{R}style.css">
 <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="120x120" href="/favicon-120.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {schema}
