@@ -1,0 +1,46 @@
+name: Обновление цен с сайтов застройщиков
+# Раз в неделю (понедельник, 7:00 по Чите) забирает свободные квартиры, цены и сроки сдачи
+# с сайтов застройщиков (tools/fetch_dev.py), пересобирает сайт и публикует изменения.
+# Если сайт застройщика не ответил, по его ЖК остаются прошлые данные.
+# Запустить вручную: вкладка Actions → «Обновление цен с сайтов застройщиков» → Run workflow.
+on:
+  schedule:
+    - cron: '0 22 * * 0'
+  workflow_dispatch:
+  pull_request:
+    paths: ['tools/fetch_dev.py', '.github/workflows/update-prices.yml']
+permissions:
+  contents: write
+concurrency:
+  group: update-prices
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Забрать данные с сайтов застройщиков
+        run: python3 tools/fetch_dev.py data/dev.json
+      - name: Показать ошибки сборщика
+        run: python3 -c "import json;e=json.load(open('data/dev.json'))['errors'];print(e or 'ошибок нет')"
+      - name: Пересобрать сайт
+        run: python3 tools/build.py .
+      - name: Опубликовать изменения
+        if: github.event_name != 'pull_request'
+        id: commit
+        run: |
+          if git diff --quiet; then echo "Изменений нет"; echo "changed=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git config user.name "price-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Цены и сроки с сайтов застройщиков на $(date -u +%d.%m.%Y)"
+          git push
+          echo "changed=1" >> "$GITHUB_OUTPUT"
+      - name: Сообщить Яндексу (IndexNow)
+        if: steps.commit.outputs.changed == '1'
+        run: |
+          sleep 120
+          KEY=3a39690ba5e00cc3a620659eac0c180e
+          URLS=$(grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//' | python3 -c 'import sys,json;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
+          BODY=$(printf '{"host":"novostroyki-chita.ru","key":"%s","keyLocation":"https://novostroyki-chita.ru/%s.txt","urlList":%s}' "$KEY" "$KEY" "$URLS")
+          curl -sS -o /dev/null -w 'yandex: %{http_code}\n' -X POST https://yandex.com/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$BODY"
