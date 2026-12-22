@@ -143,6 +143,8 @@ main.wrap>p,main.wrap>ul,main.wrap>ol{max-width:860px}
 .btn-line{display:block;margin-top:10px;font-size:24px;font-weight:800;text-decoration:none;color:#fff}
 .hours{color:var(--muted);font-size:15px}
 .cards{display:grid;gap:16px;grid-template-columns:1fr}
+.ofis-gal{display:grid;gap:10px;grid-template-columns:repeat(2,1fr);margin:12px 0}.ofis-gal figure{margin:0}.ofis-gal img{width:100%;height:220px;object-fit:cover;border-radius:10px;display:block}.ofis-gal figcaption{font-size:13px;opacity:.7;margin-top:4px}
+@media(min-width:800px){.ofis-gal{grid-template-columns:repeat(3,1fr)}}
 .card,details,.tw,main.wrap>ol.steps{background:var(--glass);border:1px solid var(--line);border-radius:18px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 20px 40px -24px rgba(0,0,0,.7)}
 .card{padding:18px;transition:transform .2s,border-color .2s,background .2s}
 .card:hover{transform:translateY(-3px);border-color:rgba(194,66,63,.55);background:var(--glass2)}
@@ -313,7 +315,7 @@ def org_schema():
     import json
     d = {"@context":"https://schema.org","@type":"RealEstateAgent","name":"Агентство недвижимости «Надёжный выбор»",
          "telephone":"+79243735299","areaServed":"Чита","address":{"@type":"PostalAddress","streetAddress":"ул. Бутина, 8А, офис 805","addressLocality":"Чита","addressRegion":"Забайкальский край","addressCountry":"RU"},
-         "openingHours":"Mo-Su 08:00-21:00","url":DOMAIN+"/","sameAs":[YMAPS,GIS,VK],
+         "openingHours":"Mo-Su 10:00-18:00","url":DOMAIN+"/","sameAs":[YMAPS,GIS,VK],
          "employee":[{"@type":"Person","name":"Виктор Сенотрусов","jobTitle":"Специалист по новостройкам","telephone":"+79243735299"},
                      {"@type":"Person","name":DIR_NAME,"jobTitle":"Директор агентства","telephone":"+79144916540"}]}
     return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>'
@@ -374,6 +376,16 @@ index_body = f"""
 <div class="card person"><img src="/img/viktor.jpg" alt="Виктор Сенотрусов, специалист по новостройкам" width="200" height="240">
 <h3>Виктор Сенотрусов</h3><p>Специалист по новостройкам, 7 лет в недвижимости. Поможет выбрать квартиру в любом ЖК города, провести просмотр, получить ипотеку и сопроводит сделку.</p>
 <a class="btn" href="{PHONE_TEL}">{PHONE_TXT}</a></div>
+</div>
+<h2 id="ofis">Наш офис и награды</h2>
+<p>Приезжайте на консультацию в офис: {ADDR}. Офис работает с 10:00 до 18:00. Агентство «Надёжный выбор №1» — золотой партнёр Домклик (Сбер).</p>
+<div class="ofis-gal">
+<figure><img src="/img/office/komanda-s.jpg" alt="Сотрудники агентства недвижимости «Надёжный выбор» в офисе на Бутина, 8А" loading="lazy" width="450" height="600"><figcaption>Наша команда за работой</figcaption></figure>
+<figure><img src="/img/office/ofis-s.jpg" alt="Офис агентства недвижимости «Надёжный выбор», Чита" loading="lazy" width="450" height="600"><figcaption>Офис 805, 8 этаж</figcaption></figure>
+<figure><img src="/img/office/vhod-s.jpg" alt="Вход в офис агентства «Надёжный выбор», ул. Бутина, 8А" loading="lazy" width="450" height="600"><figcaption>Вход в офис</figcaption></figure>
+<figure><img src="/img/office/gramota-sber-2025-s.jpg" alt="Грамота Сбербанка агентству недвижимости «Надёжный выбор №1», 2025" loading="lazy" width="450" height="600"><figcaption>Грамота Сбербанка, 2025</figcaption></figure>
+<figure><img src="/img/office/domklik-zolotoy-2022-2-s.jpg" alt="Диплом Домклик «Золотой партнёр» агентству «Надёжный выбор №1»" loading="lazy" width="600" height="450"><figcaption>Домклик: золотой партнёр</figcaption></figure>
+<figure><img src="/img/office/domklik-zolotoy-2022-4-s.jpg" alt="Диплом Домклик «Золотой партнёр» по итогам IV квартала 2022 года" loading="lazy" width="600" height="450"><figcaption>Домклик: золотой партнёр, IV квартал 2022</figcaption></figure>
 </div>
 <p>Офис агентства: {ADDR}. Отзывы клиентов: <a href="{YMAPS}" rel="noopener" target="_blank">на Яндекс Картах</a> и <a href="{GIS}" rel="noopener" target="_blank">в 2ГИС</a>.</p>
 
