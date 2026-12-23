@@ -253,6 +253,38 @@ main.wrap>p,main.wrap>ul,main.wrap>ol{max-width:860px}
 .promo{border-color:rgba(220,70,70,.55)}
 .ph figcaption{font-size:13px;margin-top:6px;opacity:.85}
 .menu{display:none}
+.menu a{display:block;color:#fff;text-decoration:none;font-weight:600;font-size:15px;line-height:1.3;text-align:center;padding:9px 16px;border-radius:10px;background:var(--glass2);border:1px solid rgba(255,255,255,.18);transition:background .15s,border-color .15s}
+.menu a:hover,.menu a:focus-visible{background:var(--red);border-color:var(--red2);color:#fff}
+.menu.menu-m{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:12px}.menu-m a{padding:10px 6px}
+.navig{margin-top:44px;padding:24px 18px;border-radius:24px;background:linear-gradient(135deg,rgba(5,65,94,.85),rgba(5,65,94,.4));border:1px solid rgba(143,211,242,.35)}
+.navig h2{margin-top:0}
+.nav-main{display:grid;gap:12px}
+.nav-main a{display:block;padding:16px 18px;border-radius:14px;background:linear-gradient(135deg,var(--red2),var(--red));color:#fff;text-decoration:none;transition:transform .15s}
+.nav-main a:hover{transform:translateY(-2px)}
+.nav-main b{display:block;font-size:19px;line-height:1.25}.nav-main span{display:block;margin-top:4px;font-size:15px;line-height:1.4;color:#fff}
+.nav-groups{display:grid;gap:20px 32px;margin-top:24px}
+.nav-groups h3{font-size:16px;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.chips a{padding:8px 14px;border-radius:10px;background:var(--glass2);border:1px solid rgba(255,255,255,.2);color:#fff;text-decoration:none;font-size:15px;line-height:1.35}
+.chips a:hover,.chips a:focus-visible{background:#fff;color:var(--blue)}
+@media(min-width:760px){.navig{padding:32px}.nav-main,.nav-groups{grid-template-columns:1fr 1fr}}
+@media(min-width:1200px){.nav-main{grid-template-columns:repeat(4,1fr)}.nav-groups{grid-template-columns:repeat(3,1fr)}}
+#map{height:400px;border-radius:18px;border:1px solid var(--line);background:#dfe6ea;z-index:0;overflow:hidden}
+@media(min-width:1000px){#map{height:620px}}
+@media(hover:hover){.touch{display:none}}
+#map .pin{width:0!important;height:0!important}
+#map .pin a{position:absolute;display:block;white-space:nowrap;text-decoration:none;font:700 13px/1.25 "Segoe UI",Roboto,Arial,sans-serif;color:#fff;background:var(--blue);border:2px solid #fff;border-radius:10px;padding:5px 9px;box-shadow:0 3px 10px rgba(0,0,0,.4)}
+#map .pin small{display:block;font-weight:400;font-size:11px}
+#map .pin a:hover,#map .pin a:focus-visible{background:#0a6a98;color:#fff}
+#map .pin::before{content:"";position:absolute;left:-7px;top:-7px;width:14px;height:14px;box-sizing:border-box;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)}
+#map .pin.r a{left:12px;top:0;transform:translateY(-50%)}#map .pin.l a{right:12px;top:0;transform:translateY(-50%)}
+#map .pin.t a{left:0;bottom:12px;transform:translateX(-50%)}#map .pin.b a{left:0;top:12px;transform:translateX(-50%)}
+#map .pin.nash a{background:var(--red2);font-size:16px;padding:9px 14px;border-width:3px;border-radius:12px;box-shadow:0 6px 20px rgba(152,50,49,.7)}
+#map .pin.nash a:hover{background:var(--red)}#map .pin.nash small{font-size:12px}
+#map .pin.nash::before{width:24px;height:24px;left:-12px;top:-12px;background:var(--red2);border-width:4px}
+#map .pin.nash.b a{top:18px}#map .pin.nash.bl a{top:18px;right:-14px}
+#map .leaflet-tile{width:256.5px!important;height:256.5px!important;mix-blend-mode:normal}#map .pin.nash.t a{bottom:18px}#map .pin.nash.r a{left:18px}#map .pin.nash.l a{right:18px}
+@media(max-width:599px){#map .pin a{font-size:12px;padding:1px 6px;border-width:1px;border-radius:7px}#map .pin:not(.nash) small{display:none}#map .pin.nash a{font-size:14px;padding:4px 9px}}
 [id]{scroll-margin-top:96px}
 .faq,.blks{display:grid;grid-template-columns:minmax(0,1fr)}
 .person{display:grid;grid-template-columns:104px 1fr;column-gap:16px;grid-template-rows:auto 1fr auto;align-items:start}
@@ -297,8 +329,7 @@ footer b{color:#fff}footer a{color:#fff}
 @media(min-width:760px) and (max-width:1099px){.team{grid-template-columns:1fr}}
 @media(min-width:1000px) and (max-width:1359px){.zhk-list>.card:last-child:nth-child(3n+1){grid-column:1/-1}}
 @media(min-width:1000px){
- .menu{display:flex;gap:clamp(16px,2vw,34px);margin:0 auto}
- .menu a{color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:8px 0}.menu a:hover{color:var(--link)}
+ .menu{display:flex;gap:8px;margin:0 auto}.menu.menu-m{display:none}
  .faq{grid-template-columns:1fr 1fr;column-gap:16px;align-items:start}
  .blks{grid-template-columns:1fr 1fr;column-gap:20px}
  .blks>section{display:flex;flex-direction:column}.blks>section>.card{flex:1}
@@ -347,6 +378,7 @@ def page(path, title, desc, body, schema="", og="img/og-2.jpg"):
     R = "../" * path.count("/")
     body = body.replace('href="/', 'href="' + R).replace('src="/', 'src="' + R)
     canon = DOMAIN + "/" + (path if path != "index.html" else "")
+    nav = f'''<nav class="menu" aria-label="Разделы сайта"><a href="{R}index.html#zhk">Все ЖК</a><a href="{R}ceny-novostroek.html">Цены</a><a href="{R}rayony.html">Районы</a><a href="{R}ipoteka.html">Ипотека</a><a href="{R}index.html#komanda">Команда</a><a href="{R}index.html#ofis">Офис</a></nav>'''
     doc = f"""<!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -370,8 +402,9 @@ def page(path, title, desc, body, schema="", og="img/og-2.jpg"):
 {METRIKA}
 </head><body>
 <header class="top"><div class="wrap"><a href="{R}index.html"><img src="{R}img/logo-light.png" alt="Надёжный выбор, агентство недвижимости" width="160" height="66"></a>
-<nav class="menu" aria-label="Разделы сайта"><a href="{R}index.html#zhk">Все ЖК</a><a href="{R}ceny-novostroek.html">Цены</a><a href="{R}rayony.html">Районы</a><a href="{R}ipoteka.html">Ипотека</a><a href="{R}index.html#komanda">Команда</a><a href="{R}index.html#ofis">Офис</a></nav>
+{nav}
 <a class="phone-top" href="{PHONE_TEL}">{PHONE_TXT}</a></div></header>
+{nav.replace('class="menu"', 'class="menu menu-m wrap"')}
 <main class="wrap">
 {body}
 </main>
@@ -475,6 +508,31 @@ def zhk_faq(z):
     f.append(("Сколько стоит ваша помощь?", "Подбор квартиры, помощь с одобрением ипотеки и сопровождение сделки под ключ без комиссии: покупатель нам ничего не платит."))
     return f
 
+# Блок «Сравните новостройки»: четыре крупные плитки и группы коротких ссылок
+NAVIG_MAIN = [("ceny-novostroek", "Цены в одной таблице", "Все ЖК Читы рядом: цена, площадь, срок сдачи"),
+              ("rayony", "Новостройки по районам", "Что строят в каждом районе города"),
+              ("ipoteka", "Ипотека на новостройку", "Программы, первый взнос, одобрение"),
+              ("kak-kupit", "Как купить по шагам", "От выбора квартиры до ключей")]
+NAVIG_GROUPS = [
+    ("Район", [("novostroyki-centralnyy-rayon", "Центральный"), ("novostroyki-zheleznodorozhnyy-rayon", "Железнодорожный"),
+               ("novostroyki-ingodinskiy-rayon", "Ингодинский"), ("novostroyki-chernovskiy-rayon", "Черновский")]),
+    ("Тип квартиры", [("studii-chita", "Студии"), ("odnokomnatnye-chita", "1-комнатные"), ("dvuhkomnatnye-chita", "2-комнатные"), ("trehkomnatnye-chita", "3-комнатные")]),
+    ("Бюджет", [("kvartiry-chita-do-6-mln", "До 6 млн ₽"), ("kvartiry-chita-do-8-mln", "До 8 млн ₽"), ("kvartiry-chita-do-10-mln", "До 10 млн ₽")]),
+    ("Срок сдачи", [("novostroyki-chita-sdacha-2026", "2026"), ("novostroyki-chita-sdacha-2027", "2027"), ("novostroyki-chita-sdacha-2028", "2028")]),
+    ("Способ покупки", [("semeynaya-ipoteka-chita", "Семейная ипотека"), ("dalnevostochnaya-ipoteka-chita", "Дальневосточная ипотека"),
+                        ("voennaya-ipoteka-chita", "Военная ипотека"), ("matkapital-novostroyka-chita", "Материнский капитал")]),
+    ("Полезное", [("dokumenty-dlya-ipoteki-chita", "Документы для ипотеки"), ("nalogovyy-vychet-kvartira-chita", "Налоговый вычет"),
+                  ("priemka-kvartiry-novostroyka-chita", "Приёмка квартиры"), ("zastroyshchiki-chity", "Застройщики Читы"),
+                  ("pereezd-v-chitu", "Переезд в Читу"), ("doma-pod-chitoy", "Дома с участком под Читой")]),
+]
+NAVIG = ('<section class="navig" aria-labelledby="sravnit"><h2 id="sravnit">Сравните новостройки</h2><div class="nav-main">'
+         + "".join(f'<a href="/{u}.html"><b>{t}</b><span>{d}</span></a>' for u, t, d in NAVIG_MAIN)
+         + '</div><div class="nav-groups">'
+         + "".join(f'<div><h3>{g}</h3><p class="chips">' + "".join(f'<a href="/{u}.html">{t}</a>' for u, t in ls) + '</p></div>' for g, ls in NAVIG_GROUPS)
+         + '</div></section>')
+
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "karta.py"), encoding="utf-8").read())
+
 # Главная
 cards = "".join(zhk_card(z) for z in MAIN)
 index_body = f"""
@@ -499,8 +557,7 @@ index_body = f"""
 <p>Проведём вас от выбора квартиры до ключей: подбор, просмотр, ипотека и сопровождение сделки под ключ.</p>
 <div class="cards zhk-list">{cards}</div>
 <p class="small">Цены меняются, актуальную назовём по телефону.</p>
-<p>Сравните ЖК между собой: <a href="/ceny-novostroek.html">цены на новостройки Читы в одной таблице</a>, <a href="/rayony.html">новостройки по районам</a>, <a href="/ipoteka.html">ипотека на новостройку</a>, <a href="/kak-kupit.html">как купить квартиру в новостройке по шагам</a>.</p>
-<p>Квартиры по типу: <a href="/studii-chita.html">студии</a>, <a href="/odnokomnatnye-chita.html">1-комнатные</a>, <a href="/dvuhkomnatnye-chita.html">2-комнатные</a>, <a href="/trehkomnatnye-chita.html">3-комнатные</a>. Покупка: <a href="/semeynaya-ipoteka-chita.html">семейная ипотека</a>, <a href="/dalnevostochnaya-ipoteka-chita.html">дальневосточная ипотека</a>, <a href="/voennaya-ipoteka-chita.html">военная ипотека</a>, <a href="/matkapital-novostroyka-chita.html">материнский капитал</a>, <a href="/pereezd-v-chitu.html">переезд в Читу</a>. Полезное: <a href="/dokumenty-dlya-ipoteki-chita.html">документы для ипотеки</a>, <a href="/nalogovyy-vychet-kvartira-chita.html">налоговый вычет</a>, <a href="/priemka-kvartiry-novostroyka-chita.html">приёмка квартиры</a>. По сроку сдачи: <a href="/novostroyki-chita-sdacha-2026.html">2026</a>, <a href="/novostroyki-chita-sdacha-2027.html">2027</a>, <a href="/novostroyki-chita-sdacha-2028.html">2028</a>. По бюджету: <a href="/kvartiry-chita-do-6-mln.html">до 6 млн</a>, <a href="/kvartiry-chita-do-8-mln.html">до 8 млн</a>, <a href="/kvartiry-chita-do-10-mln.html">до 10 млн</a>. <a href="/zastroyshchiki-chity.html">Застройщики Читы</a>. Хотите свой дом: <a href="/doma-pod-chitoy.html">новые дома с участком под Читой</a>.</p>
+{NAVIG}
 <h2 id="komanda">Кто вам поможет</h2>
 <div class="cards team">
 <div class="card person"><img src="/img/oksana.jpg" alt="{DIR_NAME}, директор агентства недвижимости «Надёжный выбор»" width="200" height="240">
@@ -532,6 +589,7 @@ index_body = f"""
 <figure><img src="/img/office/domklik-zolotoy-2022-4-s.jpg" alt="Диплом Домклик «Золотой партнёр» по итогам IV квартала 2022 года" loading="lazy" width="600" height="450"><figcaption>Домклик: золотой партнёр, IV квартал 2022</figcaption></figure>
 </div>
 <p>Офис агентства: {ADDR}. Отзывы клиентов: <a href="{YMAPS}" rel="noopener" target="_blank">на Яндекс Картах</a> и <a href="{GIS}" rel="noopener" target="_blank">в 2ГИС</a>. Наши объявления: <a href="{AVITO}" rel="noopener" target="_blank">профиль на Авито</a>.</p>
+{KARTA}
 """
 page("index.html", "Новостройки Читы: цены, ЖК, подбор квартиры бесплатно",
      "Подбор квартиры в новостройках Читы без комиссии: Кенон Ривьера Парк, Серебряный бор, Хороший, Багульник, Романовский и другие ЖК. Все виды ипотеки и сертификатов. +7 924 373-52-99.",
@@ -613,7 +671,7 @@ for z in ZHK:
 # Политика
 pol = f"""
 <h1>Политика обработки персональных данных</h1>
-<p class="small">Редакция от 17.12.2026</p>
+<p class="small">Редакция от 23.12.2026</p>
 <h2>1. Кто обрабатывает данные</h2>
 <p>Оператор: {ORG}, г. Чита. Связь с оператором: {PHONE_TXT}.</p>
 <h2>2. Какие данные собираются</h2>
@@ -621,7 +679,7 @@ pol = f"""
 <h2>3. Зачем</h2>
 <p>Чтобы понимать, откуда приходят посетители, какие страницы полезны и какая реклама работает.</p>
 <h2>4. Кому передаются</h2>
-<p>Данные обрабатывает ООО «Яндекс» как поставщик сервиса Яндекс Метрика по своим правилам. Другим лицам данные не передаются и не продаются.</p>
+<p>Данные обрабатывает ООО «Яндекс» как поставщик сервиса Яндекс Метрика по своим правилам. На главной странице есть карта: её изображения загружаются с серверов OpenStreetMap, которые при этом получают IP-адрес и сведения о браузере. Другим лицам данные не передаются и не продаются.</p>
 <h2>5. Как отказаться</h2>
 <p>Вы можете запретить cookie в настройках браузера или установить блокировщик Метрики. Сайт продолжит работать.</p>
 <h2>6. Срок хранения</h2>
