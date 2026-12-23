@@ -62,6 +62,55 @@ ym(115156232, 'init', {ssr:true, webvisor:true, clickmap:true, accurateTrackBoun
 <div class="card"><h3><a href="../zhk/serebryany-bor-ipoteka.html">Ипотека</a></h3><p>Первый взнос, программы и банки для покупки в ипотеку.</p></div>
 </div>
 <p>Здесь самый низкий порог входа среди ЖК, с которыми мы работаем: 1-комнатные квартиры по 27 м². Подходит, если нужна первая квартира или квартира для сдачи. Есть варианты с базовой отделкой и с готовым ремонтом.</p>
+<h2 id="raschet">Рассчитать платёж по ипотеке</h2>
+<div class="card calc" data-price="5260000">
+<label>Цена квартиры, ₽<input type="number" inputmode="numeric" name="p" value="5260000" step="10000" min="0"></label>
+<label>Первый взнос, ₽<input type="number" inputmode="numeric" name="v" value="1050000" step="10000" min="0"></label>
+<label>Ставка, % годовых<input type="number" inputmode="decimal" name="r" value="6" step="0.1" min="0"></label>
+<label>Срок, лет<input type="number" inputmode="numeric" name="t" value="20" step="1" min="1" max="30"></label>
+<p class="calc-out">Платёж в месяц: <b>—</b></p>
+<p class="small">Расчёт примерный. Цена подставлена по минимальной цене в ЖК на 22.12.2026. Ставка зависит от программы (семейная, дальневосточная, базовая) и банка; одобрение и итоговые условия даёт банк. Позвоните, и мы подберём программу и посчитаем точно.</p>
+<a class="btn" href="tel:+79243735299">Позвонить в агентство</a>
+</div>
+<script>
+(function(){
+var c=document.querySelector('.calc');if(!c)return;
+function f(n){return parseFloat(c.querySelector('[name='+n+']').value.replace(',','.'))||0}
+function go(){
+ var s=Math.max(f('p')-f('v'),0),i=f('r')/1200,n=f('t')*12,pm;
+ pm=i?s*i/(1-Math.pow(1+i,-n)):s/n;
+ c.querySelector('.calc-out b').textContent=(n&&isFinite(pm))?Math.round(pm).toLocaleString('ru-RU')+' ₽':'—';
+}
+c.addEventListener('input',go);go();
+})();
+</script>
+<h2 id="karta">Где находится ЖК «Серебряный бор»</h2>
+<p>Чита, Ингодинский район, ул. Богдана Хмельницкого. Красная метка: наш офис, Чита, ул. Бутина, 8А, офис 805. <a href="https://yandex.ru/maps/?pt=113.544487,52.031509&z=15&l=map" rel="noopener" target="_blank">Открыть точку на Яндекс Картах</a>, чтобы построить маршрут.</p>
+<div id="map" class="mini" role="region" aria-label="Карта: ЖК «Серебряный бор» и офис агентства"></div>
+<script>
+(function(){
+var P=[{"la": 52.031509, "lo": 113.544487, "s": "t", "sm": "t", "n": "ЖК «Серебряный бор»", "d": "ул. Богдана Хмельницкого", "u": "#karta"}, {"la": 52.031197, "lo": 113.497456, "s": "b", "sm": "b", "n": "Надёжный выбор", "d": "Наш офис: ул. Бутина, 8А", "u": "https://yandex.ru/maps/org/215051394780", "o": 1}],box=document.getElementById('map');
+function draw(){
+ var m=L.map(box,{scrollWheelZoom:false,dragging:!L.Browser.mobile,touchZoom:true});
+ m.attributionControl.setPrefix('');
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(m);
+ P.forEach(function(p){
+  var a=document.createElement('a'),d=document.createElement('small');
+  a.href=p.u;if(p.o){a.target='_blank';a.rel='noopener'}
+  a.textContent=p.n;d.textContent=p.d;a.appendChild(d);
+  L.marker([p.la,p.lo],{keyboard:false,zIndexOffset:p.o?1000:0,icon:L.divIcon({className:'pin '+p.s+(p.o?' nash':''),iconSize:[0,0],html:a})}).addTo(m);
+ });
+ m.fitBounds(P.map(function(p){return[p.la,p.lo]}),{padding:[70,70]});
+}
+function load(){
+ var c=document.createElement('link');c.rel='stylesheet';c.href='../vendor/leaflet/leaflet.css';
+ document.head.insertBefore(c,document.head.firstChild);
+ var s=document.createElement('script');s.src='../vendor/leaflet/leaflet.js';
+ var n=2,go=function(){if(!--n)draw()};c.onload=go;s.onload=go;document.head.appendChild(s);
+}
+if('IntersectionObserver'in window){var o=new IntersectionObserver(function(x){if(x[0].isIntersecting){o.disconnect();load()}},{rootMargin:'600px'});o.observe(box)}else load();
+})();
+</script>
 <p class="small">Данные на 22.12.2026. Перед сделкой сверяем их с проектной декларацией на наш.дом.рф. Это не официальный сайт застройщика.</p>
 <h2 id="voprosy">Вопросы о ЖК «Серебряный бор»</h2><div class="faq"><details><summary>Сколько стоит квартира в ЖК «Серебряный бор»?</summary><p>На 22.12.2026: 1-комнатные от 5,26 млн ₽; 2-комнатные от 7,6 млн ₽; 3-комнатные от 10,7 млн ₽; 4-комнатные 16,2 млн ₽; двухуровневые от 21,93 млн ₽. Цены меняются, точную стоимость нужной квартиры назовём по телефону.</p></details><details><summary>Какие планировки и площади есть в ЖК «Серебряный бор»?</summary><p>В продаже: 1-комнатные 27,1 м²; 2-комнатные 42,75–60,04 м²; 3-комнатные 67,09–77,04 м²; 4-комнатные 92,97 м²; двухуровневые 125,34–177,97 м². Подберём планировку под состав семьи и бюджет.</p></details><details><summary>Когда сдача ЖК «Серебряный бор»?</summary><p>Срок сдачи: дома с 4 кв. 2025 по 4 кв. 2027. Перед сделкой сверяем срок по проектной декларации на наш.дом.рф.</p></details><details><summary>Кто застройщик ЖК «Серебряный бор»?</summary><p>СЗ ДСК. Подбор квартиры и сопровождение сделки под ключ для вас без комиссии.</p></details><details><summary>Можно ли купить квартиру в ЖК «Серебряный бор» в ипотеку?</summary><p>Да. Мы работаем со всеми видами ипотеки (семейная, дальневосточная, военная, базовая) и со всеми видами сертификатов, включая материнский капитал, и помогаем получить одобрение банка. Какие программы подходят именно вам, разберём на звонке.</p></details><details><summary>Где находится ЖК «Серебряный бор»?</summary><p>Чита, Ингодинский район, ул. Богдана Хмельницкого. Покажем дом и окрестности на просмотре.</p></details><details><summary>Можно ли купить квартиру в ЖК «Серебряный бор» с материнским капиталом?</summary><p>Да, маткапитал можно направить на первый взнос или погашение ипотеки. Также работаем с жилищными сертификатами и региональными выплатами.</p></details><details><summary>Сколько стоит ваша помощь?</summary><p>Подбор квартиры, помощь с одобрением ипотеки и сопровождение сделки под ключ без комиссии: покупатель нам ничего не платит.</p></details></div>
 <h2 id="kak">Как мы работаем</h2>
