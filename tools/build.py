@@ -271,6 +271,8 @@ main.wrap>p,main.wrap>ul,main.wrap>ol{max-width:860px}
 @media(min-width:1200px){.nav-main{grid-template-columns:repeat(4,1fr)}.nav-groups{grid-template-columns:repeat(3,1fr)}}
 #map{height:400px;border-radius:18px;border:1px solid var(--line);background:#dfe6ea;z-index:0;overflow:hidden}
 @media(min-width:1000px){#map{height:620px}}
+#map.mini{height:360px}@media(min-width:1000px){#map.mini{height:440px}}
+.calc{display:grid;gap:12px;max-width:640px}.calc label{display:grid;gap:4px;font-size:15px;color:var(--muted)}.calc input{font:inherit;color:var(--text);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.calc-out{font-size:20px;margin:4px 0}.calc-out b{color:#fff}
 @media(hover:hover){.touch{display:none}}
 #map .pin{width:0!important;height:0!important}
 #map .pin a{position:absolute;display:block;white-space:nowrap;text-decoration:none;font:700 13px/1.25 "Segoe UI",Roboto,Arial,sans-serif;color:#fff;background:var(--blue);border:2px solid #fff;border-radius:10px;padding:5px 9px;box-shadow:0 3px 10px rgba(0,0,0,.4)}
@@ -656,6 +658,8 @@ for z in ZHK:
 {views}{gallery}
 {subnav}
 <p>{e(z['note'])}</p>
+{calc_html(z)}
+{mini_map(z)}
 <p class="small">Данные на {z['checked']}. Перед сделкой сверяем их с проектной декларацией на наш.дом.рф. Это не официальный сайт застройщика.</p>
 {faq_html(zhk_faq(z), "Вопросы о ЖК «" + z['name'] + "»")}
 {HOW}

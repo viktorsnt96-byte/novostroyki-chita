@@ -56,3 +56,73 @@ if('IntersectionObserver'in window){{var o=new IntersectionObserver(function(x){
 </script>"""
 
 KARTA = _karta()
+
+# Мини-карта на странице ЖК: сам ЖК и наш офис. Только для ЖК с точкой в GEO.
+def mini_map(z):
+    import json
+    if z["slug"] not in GEO:
+        return ""
+    la, lo, s, sm = GEO[z["slug"]]
+    n = "ЖК «" + z["name"] + "»" if not z["name"].startswith("Дом ") else z["name"]
+    pts = [dict(la=la, lo=lo, s="t", sm="t", n=n, d=z["addr"], u="#karta")]
+    ola, olo, os_, osm = OFFICE_GEO
+    pts.append(dict(la=ola, lo=olo, s="b", sm="b", n="Надёжный выбор", d="Наш офис: ул. Бутина, 8А", u=YMAPS, o=1))
+    data = json.dumps(pts, ensure_ascii=False).replace("<", "\\u003c")
+    ya = f"https://yandex.ru/maps/?pt={lo},{la}&z=15&l=map"
+    return f"""<h2 id="karta">Где находится ЖК «{e(z['name'])}»</h2>
+<p>Чита, {e(z['district'])}, {e(z['addr'])}. Красная метка: наш офис, {ADDR}. <a href="{ya}" rel="noopener" target="_blank">Открыть точку на Яндекс Картах</a>, чтобы построить маршрут.</p>
+<div id="map" class="mini" role="region" aria-label="Карта: ЖК «{e(z['name'])}» и офис агентства"></div>
+<script>
+(function(){{
+var P={data},box=document.getElementById('map');
+function draw(){{
+ var m=L.map(box,{{scrollWheelZoom:false,dragging:!L.Browser.mobile,touchZoom:true}});
+ m.attributionControl.setPrefix('');
+ L.tileLayer('https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png',{{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}}).addTo(m);
+ P.forEach(function(p){{
+  var a=document.createElement('a'),d=document.createElement('small');
+  a.href=p.u;if(p.o){{a.target='_blank';a.rel='noopener'}}
+  a.textContent=p.n;d.textContent=p.d;a.appendChild(d);
+  L.marker([p.la,p.lo],{{keyboard:false,zIndexOffset:p.o?1000:0,icon:L.divIcon({{className:'pin '+p.s+(p.o?' nash':''),iconSize:[0,0],html:a}})}}).addTo(m);
+ }});
+ m.fitBounds(P.map(function(p){{return[p.la,p.lo]}}),{{padding:[70,70]}});
+}}
+function load(){{
+ var c=document.createElement('link');c.rel='stylesheet';c.href='../vendor/leaflet/leaflet.css';
+ document.head.insertBefore(c,document.head.firstChild);
+ var s=document.createElement('script');s.src='../vendor/leaflet/leaflet.js';
+ var n=2,go=function(){{if(!--n)draw()}};c.onload=go;s.onload=go;document.head.appendChild(s);
+}}
+if('IntersectionObserver'in window){{var o=new IntersectionObserver(function(x){{if(x[0].isIntersecting){{o.disconnect();load()}}}},{{rootMargin:'600px'}});o.observe(box)}}else load();
+}})();
+</script>"""
+
+# Калькулятор платежа по ипотеке на странице ЖК
+def calc_html(z):
+    import re as _re
+    src = (z["rows"][0][1] if z["rows"] else (z["price"] or ""))
+    m = _re.search(r"([\d]+(?:,\d+)?) млн", src)
+    price = int(float(m.group(1).replace(",", ".")) * 1_000_000) if m else 7_000_000
+    src_note = f"Цена подставлена по минимальной цене в ЖК на {z['checked']}." if m else "Свободных квартир сейчас нет, поэтому цена для примера: впишите свою."
+    return f"""<h2 id="raschet">Рассчитать платёж по ипотеке</h2>
+<div class="card calc" data-price="{price}">
+<label>Цена квартиры, ₽<input type="number" inputmode="numeric" name="p" value="{price}" step="10000" min="0"></label>
+<label>Первый взнос, ₽<input type="number" inputmode="numeric" name="v" value="{round(price*0.2, -4):.0f}" step="10000" min="0"></label>
+<label>Ставка, % годовых<input type="number" inputmode="decimal" name="r" value="6" step="0.1" min="0"></label>
+<label>Срок, лет<input type="number" inputmode="numeric" name="t" value="20" step="1" min="1" max="30"></label>
+<p class="calc-out">Платёж в месяц: <b>—</b></p>
+<p class="small">Расчёт примерный. {src_note} Ставка зависит от программы (семейная, дальневосточная, базовая) и банка; одобрение и итоговые условия даёт банк. Позвоните, и мы подберём программу и посчитаем точно.</p>
+<a class="btn" href="{PHONE_TEL}">Позвонить в агентство</a>
+</div>
+<script>
+(function(){{
+var c=document.querySelector('.calc');if(!c)return;
+function f(n){{return parseFloat(c.querySelector('[name='+n+']').value.replace(',','.'))||0}}
+function go(){{
+ var s=Math.max(f('p')-f('v'),0),i=f('r')/1200,n=f('t')*12,pm;
+ pm=i?s*i/(1-Math.pow(1+i,-n)):s/n;
+ c.querySelector('.calc-out b').textContent=(n&&isFinite(pm))?Math.round(pm).toLocaleString('ru-RU')+' ₽':'—';
+}}
+c.addEventListener('input',go);go();
+}})();
+</script>"""
