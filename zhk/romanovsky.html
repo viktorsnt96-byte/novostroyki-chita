@@ -63,25 +63,42 @@ ym(115156232, 'init', {ssr:true, webvisor:true, clickmap:true, accurateTrackBoun
 </div>
 <p>Микрорайон строится очередями, поэтому сроки у домов разные. Подберём дом под ваш срок переезда и сравним цены в домах №24, №35 и №36.</p>
 <h2 id="raschet">Рассчитать платёж по ипотеке</h2>
-<div class="card calc" data-price="5480000">
+<div class="card calc">
 <label>Цена квартиры, ₽<input type="number" inputmode="numeric" name="p" value="5480000" step="10000" min="0"></label>
-<label>Первый взнос, ₽<input type="number" inputmode="numeric" name="v" value="1100000" step="10000" min="0"></label>
-<label>Ставка, % годовых<input type="number" inputmode="decimal" name="r" value="6" step="0.1" min="0"></label>
+<label>Первый взнос, ₽ (от 20%)<input type="number" inputmode="numeric" name="v" value="1100000" step="10000" min="0"></label>
+<label>Программа<select name="g">
+<option value="s">Семейная: 6%, льготная сумма до 6 млн ₽</option>
+<option value="d">Дальневосточная: 2%, до 6 млн ₽ (до 9 млн ₽ за квартиру от 60 м²)</option>
+<option value="b">Базовая: ставка банка, без лимита</option>
+</select></label>
+<label class="c-big"><span><input type="checkbox" name="a"> Квартира от 60 м²</span></label>
+<label>Базовая ставка банка, % (для суммы сверх лимита)<input type="number" inputmode="decimal" name="r" placeholder="узнайте в банке или у нас" step="0.1" min="0"></label>
 <label>Срок, лет<input type="number" inputmode="numeric" name="t" value="20" step="1" min="1" max="30"></label>
 <p class="calc-out">Платёж в месяц: <b>—</b></p>
-<p class="small">Расчёт примерный. Цена подставлена по минимальной цене в ЖК на 22.12.2026. Ставка зависит от программы (семейная, дальневосточная, базовая) и банка; одобрение и итоговые условия даёт банк. Позвоните, и мы подберём программу и посчитаем точно.</p>
+<p class="calc-note small"></p>
+<p class="small">Расчёт примерный. Цена подставлена по минимальной цене в ЖК на 22.12.2026. Семейная ипотека для семей с ребёнком до 6 лет и ряда других семей с детьми. Дальневосточная для супругов до 36 лет, родителей-одиночек до 36 лет, многодетных семей, педагогов, медиков и других категорий; Забайкальский край входит в Дальневосточный округ. Если кредит больше лимита, сумму сверх лимита банк выдаёт по базовой ставке. Условия программ меняются, одобрение и итоговую ставку даёт банк. Позвоните, и мы подберём программу и посчитаем точно.</p>
 <a class="btn" href="tel:+79243735299">Позвонить в агентство</a>
 </div>
 <script>
 (function(){
 var c=document.querySelector('.calc');if(!c)return;
-function f(n){return parseFloat(c.querySelector('[name='+n+']').value.replace(',','.'))||0}
+function q(n){return c.querySelector('[name='+n+']')}
+function f(n){return parseFloat(String(q(n).value).replace(',','.'))}
+function pm(s,r,n){var i=r/1200;return s<=0?0:(i?s*i/(1-Math.pow(1+i,-n)):s/n)}
+function rub(x){return Math.round(x).toLocaleString('ru-RU')+' ₽'}
 function go(){
- var s=Math.max(f('p')-f('v'),0),i=f('r')/1200,n=f('t')*12,pm;
- pm=i?s*i/(1-Math.pow(1+i,-n)):s/n;
- c.querySelector('.calc-out b').textContent=(n&&isFinite(pm))?Math.round(pm).toLocaleString('ru-RU')+' ₽':'—';
+ var g=q('g').value,s=Math.max((f('p')||0)-(f('v')||0),0),n=(f('t')||0)*12,b=f('r'),out=c.querySelector('.calc-out b'),note=c.querySelector('.calc-note');
+ c.querySelector('.c-big').style.display=g=='d'?'':'none';
+ if(!n){out.textContent='—';note.textContent='';return}
+ if(g=='b'){
+  if(isNaN(b)){out.textContent='—';note.textContent='Впишите базовую ставку банка.';return}
+  out.textContent=rub(pm(s,b,n));note.textContent='Кредит '+rub(s)+' по ставке '+b+'%.';return}
+ var rate=g=='s'?6:2,lim=g=='s'?6e6:(q('a').checked?9e6:6e6),l=Math.min(s,lim),x=s-l;
+ if(x<=0){out.textContent=rub(pm(l,rate,n));note.textContent='Весь кредит '+rub(s)+' по льготной ставке '+rate+'%.';return}
+ if(isNaN(b)){out.textContent='от '+rub(pm(l,rate,n));note.textContent='Кредит '+rub(s)+' больше лимита программы '+rub(lim)+'. '+rub(l)+' по ставке '+rate+'%, остальные '+rub(x)+' по базовой ставке банка: впишите её выше, чтобы увидеть полный платёж.';return}
+ out.textContent=rub(pm(l,rate,n)+pm(x,b,n));note.textContent=rub(l)+' по ставке '+rate+'% и '+rub(x)+' по базовой ставке '+b+'%.';
 }
-c.addEventListener('input',go);go();
+c.addEventListener('input',go);c.addEventListener('change',go);go();
 })();
 </script>
 <h2 id="karta">Где находится ЖК «Романовский»</h2>
