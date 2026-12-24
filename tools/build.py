@@ -462,7 +462,8 @@ def term_badge(z):
 
 def zhk_card(z):
     slug, badge = z["slug"], term_badge(z)
-    if slug in ZHK_VIEW:
+    # Картинка карточки: img/cards/<slug>.jpg, 720x480. Нет файла: рисованная заставка
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "img", "cards", slug + ".jpg")):
         pic = f'<img src="/img/cards/{slug}.jpg" alt="ЖК «{e(z["name"])}», визуализация" loading="lazy" width="720" height="480">'
     else:
         pic = ""
