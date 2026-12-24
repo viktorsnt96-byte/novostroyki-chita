@@ -419,7 +419,7 @@ def page(path, title, desc, body, schema="", og="img/og-2.jpg"):
 <p>Не является официальным сайтом застройщика. Цены и сроки указаны справочно, актуальные условия уточняйте по телефону. Информация на сайте не является публичной офертой.</p>
 <p><a href="{R}index.html">Новостройки Читы</a> · <a href="{R}index.html#zhk">Все ЖК</a> · <a href="{R}ceny-novostroek.html">Цены на новостройки</a> · <a href="{R}rayony.html">Новостройки по районам</a> · <a href="{R}ipoteka.html">Ипотека на новостройку</a> · <a href="{R}kak-kupit.html">Как купить квартиру в новостройке</a></p>
 <p><a href="{R}studii-chita.html">Студии</a> · <a href="{R}odnokomnatnye-chita.html">1-комнатные</a> · <a href="{R}dvuhkomnatnye-chita.html">2-комнатные</a> · <a href="{R}trehkomnatnye-chita.html">3-комнатные</a> · <a href="{R}semeynaya-ipoteka-chita.html">Семейная ипотека</a> · <a href="{R}dalnevostochnaya-ipoteka-chita.html">Дальневосточная ипотека</a> · <a href="{R}voennaya-ipoteka-chita.html">Военная ипотека</a> · <a href="{R}matkapital-novostroyka-chita.html">Материнский капитал</a> · <a href="{R}novostroyki-centralnyy-rayon.html">Центральный район</a> · <a href="{R}novostroyki-zheleznodorozhnyy-rayon.html">Железнодорожный район</a> · <a href="{R}novostroyki-ingodinskiy-rayon.html">Ингодинский район</a> · <a href="{R}novostroyki-chernovskiy-rayon.html">Черновский район</a> · <a href="{R}pereezd-v-chitu.html">Переезд в Читу</a> · <a href="{R}dokumenty-dlya-ipoteki-chita.html">Документы для ипотеки</a> · <a href="{R}nalogovyy-vychet-kvartira-chita.html">Налоговый вычет</a> · <a href="{R}priemka-kvartiry-novostroyka-chita.html">Приёмка квартиры</a> · <a href="{R}novostroyki-chita-sdacha-2026.html">Сдача в 2026</a> · <a href="{R}novostroyki-chita-sdacha-2027.html">Сдача в 2027</a> · <a href="{R}novostroyki-chita-sdacha-2028.html">Сдача в 2028</a> · <a href="{R}kvartiry-chita-do-6-mln.html">До 6 млн</a> · <a href="{R}kvartiry-chita-do-8-mln.html">До 8 млн</a> · <a href="{R}kvartiry-chita-do-10-mln.html">До 10 млн</a> · <a href="{R}zastroyshchiki-chity.html">Застройщики Читы</a></p>
-<p><a href="{R}o-kompanii.html">О компании</a> · <a href="{R}kontakty.html">Контакты</a> · <a href="{R}politika.html">Политика обработки персональных данных</a></p>
+<p><a href="{R}stati.html">Статьи</a> · <a href="{R}o-kompanii.html">О компании</a> · <a href="{R}kontakty.html">Контакты</a> · <a href="{R}politika.html">Политика обработки персональных данных</a></p>
 </div></footer>
 <div class="sticky"><a class="btn" href="{PHONE_TEL}">Позвонить в агентство</a></div>
 {COOKIE_JS.replace('href="/politika.html"', 'href="' + R + 'politika.html"')}
@@ -534,6 +534,7 @@ NAVIG = ('<section class="navig" aria-labelledby="sravnit"><h2 id="sravnit">Ср
          + '</div></section>')
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "karta.py"), encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stati.py"), encoding="utf-8").read())
 
 # Главная
 cards = "".join(zhk_card(z) for z in MAIN)
@@ -560,6 +561,7 @@ index_body = f"""
 <div class="cards zhk-list">{cards}</div>
 <p class="small">Цены меняются, актуальную назовём по телефону.</p>
 {NAVIG}
+{stati_block()}
 <h2 id="komanda">Кто вам поможет</h2>
 <div class="cards team">
 <div class="card person"><img src="/img/oksana.jpg" alt="{DIR_NAME}, директор агентства недвижимости «Надёжный выбор»" width="200" height="240">
@@ -697,6 +699,7 @@ page("politika.html", "Политика обработки персональн�
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "guides.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "extra.py"), encoding="utf-8").read())
+render_stati()
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "zhk_pages.py"), encoding="utf-8").read())
 
 open(os.path.join(OUT, "style.css"), "w", encoding="utf-8").write(CSS)
