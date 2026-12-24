@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Генератор статического сайта Виктора. Запуск: python3 tools/build.py ."""
-import sys, os, html
+import sys, os, html, re
 
 OUT = sys.argv[1]
 DOMAIN = "https://novostroyki-chita.ru"   # заменить после покупки домена
@@ -241,11 +241,24 @@ main.wrap>p,main.wrap>ul,main.wrap>ol{max-width:860px}
 .card,details,.tw,main.wrap>ol.steps{background:var(--glass);border:1px solid var(--line);border-radius:18px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 20px 40px -24px rgba(0,0,0,.7)}
 .card{padding:18px;transition:transform .2s,border-color .2s,background .2s}
 .card:hover{transform:translateY(-3px);border-color:rgba(194,66,63,.55);background:var(--glass2)}
-.card.zhk{position:relative;display:flex;flex-direction:column}
+.card.zhk{position:relative;display:flex;padding:0;overflow:hidden}
+.zhk .pic{position:relative;flex:0 0 40%;overflow:hidden;background:var(--blue)}
+.zhk .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card.zhk:hover .pic img{transform:scale(1.04)}
+.zhk .nopic{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 160' fill='none' stroke='%238fd3f2' stroke-opacity='.5' stroke-width='1.5'%3E%3Cpath d='M20 140h200M50 140V70h45v70M95 140V38h50v102M145 140V84h45v56M60 84h8m9 0h8M60 100h8m9 0h8M60 116h8m9 0h8M106 54h10m8 0h10M106 72h10m8 0h10M106 90h10m8 0h10M106 108h10m8 0h10M155 98h8m9 0h8M155 114h8m9 0h8M114 140v-14h12v14'/%3E%3C/svg%3E") center 65%/min(80%,260px) no-repeat,linear-gradient(160deg,#0a5a80,#05314a)}
+.zhk .srok{position:absolute;left:6px;top:6px;white-space:nowrap;padding:3px 8px;border-radius:999px;background:#fff;color:var(--blue);font-size:11px;font-weight:700;line-height:1.4;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.zhk .txt{flex:1;min-width:0;display:flex;flex-direction:column;padding:14px}
+.zhk .txt h3{font-size:17px;margin-bottom:6px}
+.zhk .meta{font-size:14px;line-height:1.4;color:var(--muted)}
+.card.zhk .meta li+li{border-top:0}
+.zhk .cena{margin:auto 0 0;padding-top:10px}
+.zhk .cena b{display:block;font-size:21px;line-height:1.25;color:#fff}.zhk .cena span{font-size:14px;line-height:1.4;display:block}
+@media(min-width:600px),(max-width:359px){.card.zhk{flex-direction:column}.zhk .pic{flex:none;aspect-ratio:3/2}.zhk .srok{left:12px;top:12px;font-size:13px;padding:5px 11px}.zhk .txt{padding:16px 18px 18px}.zhk .txt h3{font-size:19px}.zhk .cena b{font-size:23px}}
+@media(min-width:600px) and (max-width:759px){.zhk-list{grid-template-columns:1fr 1fr}}
 .card.zhk h3 a::after{content:"";position:absolute;inset:0;border-radius:18px}
 .card.zhk:hover h3 a{color:var(--link)}.card.zhk h3 a:focus-visible{outline:0}
 .card.zhk:focus-within{border-color:var(--link)}
-.card.zhk .more{margin-top:auto;padding-top:12px;color:var(--link);font-weight:700;font-size:15px}
+.card.zhk .more{padding-top:8px;color:var(--link);font-weight:700;font-size:15px}
 .card.zhk .more::after{content:" →"}
 .card h3 a{text-decoration:none;color:#fff}.card h3 a:hover{color:var(--link)}
 .card p{color:#cddbe4}
@@ -336,7 +349,7 @@ footer b{color:#fff}footer a{color:#fff}
 }
 @media(min-width:1000px){.cards{grid-template-columns:1fr 1fr 1fr}.cards:has(>.card:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}}
 @media(min-width:760px) and (max-width:1099px){.team{grid-template-columns:1fr}}
-@media(min-width:1000px) and (max-width:1359px){.zhk-list>.card:last-child:nth-child(3n+1){grid-column:1/-1}}
+@media(min-width:1000px) and (max-width:1359px){.zhk-list>.card:last-child:nth-child(3n+1){grid-column:1/-1;flex-direction:row}.zhk-list>.card:last-child:nth-child(3n+1) .pic{flex:0 0 32%}}
 @media(min-width:1000px){
  .menu{display:flex;gap:8px;margin:0 auto}.menu.menu-m{display:none}
  .faq{grid-template-columns:1fr 1fr;column-gap:16px;align-items:start}
@@ -436,15 +449,32 @@ def page(path, title, desc, body, schema="", og="img/og-2.jpg"):
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, "w", encoding="utf-8").write(doc)
 
+def term_badge(z):
+    """Короткий срок для ярлыка на фото. Полный срок остаётся строкой в карточке, если он длиннее."""
+    t = z["term"]
+    if t.startswith("дом сдан"):
+        return "Дом сдан"
+    if len(t) <= 14:
+        return "Сдача " + t
+    years = re.findall(r"20\d\d", t)
+    a, b = min(years), max(years)
+    return "Сдача " + (a if a == b else f"{a}–{b}")
+
 def zhk_card(z):
-    if z["price"]:
-        price = f"<li>Цена: {e(z['price'])}</li>"
-    elif z.get("soldout"):
-        price = f"<li>{e(z['soldout'])}</li>"
+    slug, badge = z["slug"], term_badge(z)
+    if slug in ZHK_VIEW:
+        pic = f'<img src="/img/cards/{slug}.jpg" alt="ЖК «{e(z["name"])}», визуализация" loading="lazy" width="720" height="480">'
     else:
-        price = "<li>Цена: уточняем у застройщика</li>"
-    return f"""<div class="card zhk"><h3><a href="/zhk/{z['slug']}.html">ЖК «{e(z['name'])}»</a></h3>
-<ul class="meta"><li>Застройщик: {e(z['dev'])}</li><li>{e(z['district'])}, {e(z['addr'])}</li><li>Сдача: {e(z['term'])}</li>{price}</ul><span class="more" aria-hidden="true">Подробнее о ЖК</span></div>"""
+        pic = ""
+    if z["price"]:
+        m = re.fullmatch(r"(\S+) ((?:от )?[\d,]+ млн ₽) \((.+)\)", z["price"])
+        big, sub = (m[2], f"{m[1]}, {m[3]}") if m else (z["price"], "")
+        price = f"<b>{e(big)}</b>" + (f"<span>{e(sub)}</span>" if sub else "")
+    else:
+        price = f"<span>{e(z.get('soldout') or 'Цену уточняем у застройщика')}</span>"
+    term = "" if badge == "Сдача " + z["term"] else f"<li>Сдача: {e(z['term'])}</li>"
+    return f"""<div class="card zhk"><div class="pic{'' if pic else ' nopic'}">{pic}<span class="srok">{e(badge)}</span></div><div class="txt"><h3><a href="/zhk/{slug}.html">ЖК «{e(z['name'])}»</a></h3>
+<ul class="meta"><li>{e(z['district'])}, {e(z['addr'])}</li><li>Застройщик: {e(z['dev'])}</li>{term}</ul><p class="cena">{price}</p><span class="more" aria-hidden="true">Подробнее о ЖК</span></div></div>"""
 
 HOW = """<h2 id="kak">Как мы работаем</h2>
 <ol class="steps">
@@ -566,7 +596,7 @@ index_body = f"""
 <h2 id="zhk">ЖК, с которыми мы работаем</h2>
 <p>Проведём вас от выбора квартиры до ключей: подбор, просмотр, ипотека и сопровождение сделки под ключ.</p>
 <div class="cards zhk-list">{cards}</div>
-<p class="small">Цены меняются, актуальную назовём по телефону.</p>
+<p class="small">На картинках визуализации застройщиков. Цены меняются, актуальную назовём по телефону.</p>
 {NAVIG}
 {stati_block()}
 <h2 id="komanda">Кто вам поможет</h2>
