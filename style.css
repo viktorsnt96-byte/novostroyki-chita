@@ -43,11 +43,24 @@ main.wrap>p,main.wrap>ul,main.wrap>ol{max-width:860px}
 .card,details,.tw,main.wrap>ol.steps{background:var(--glass);border:1px solid var(--line);border-radius:18px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 20px 40px -24px rgba(0,0,0,.7)}
 .card{padding:18px;transition:transform .2s,border-color .2s,background .2s}
 .card:hover{transform:translateY(-3px);border-color:rgba(194,66,63,.55);background:var(--glass2)}
-.card.zhk{position:relative;display:flex;flex-direction:column}
+.card.zhk{position:relative;display:flex;padding:0;overflow:hidden}
+.zhk .pic{position:relative;flex:0 0 40%;overflow:hidden;background:var(--blue)}
+.zhk .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card.zhk:hover .pic img{transform:scale(1.04)}
+.zhk .nopic{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 160' fill='none' stroke='%238fd3f2' stroke-opacity='.5' stroke-width='1.5'%3E%3Cpath d='M20 140h200M50 140V70h45v70M95 140V38h50v102M145 140V84h45v56M60 84h8m9 0h8M60 100h8m9 0h8M60 116h8m9 0h8M106 54h10m8 0h10M106 72h10m8 0h10M106 90h10m8 0h10M106 108h10m8 0h10M155 98h8m9 0h8M155 114h8m9 0h8M114 140v-14h12v14'/%3E%3C/svg%3E") center 65%/min(80%,260px) no-repeat,linear-gradient(160deg,#0a5a80,#05314a)}
+.zhk .srok{position:absolute;left:6px;top:6px;white-space:nowrap;padding:3px 8px;border-radius:999px;background:#fff;color:var(--blue);font-size:11px;font-weight:700;line-height:1.4;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.zhk .txt{flex:1;min-width:0;display:flex;flex-direction:column;padding:14px}
+.zhk .txt h3{font-size:17px;margin-bottom:6px}
+.zhk .meta{font-size:14px;line-height:1.4;color:var(--muted)}
+.card.zhk .meta li+li{border-top:0}
+.zhk .cena{margin:auto 0 0;padding-top:10px}
+.zhk .cena b{display:block;font-size:21px;line-height:1.25;color:#fff}.zhk .cena span{font-size:14px;line-height:1.4;display:block}
+@media(min-width:600px),(max-width:359px){.card.zhk{flex-direction:column}.zhk .pic{flex:none;aspect-ratio:3/2}.zhk .srok{left:12px;top:12px;font-size:13px;padding:5px 11px}.zhk .txt{padding:16px 18px 18px}.zhk .txt h3{font-size:19px}.zhk .cena b{font-size:23px}}
+@media(min-width:600px) and (max-width:759px){.zhk-list{grid-template-columns:1fr 1fr}}
 .card.zhk h3 a::after{content:"";position:absolute;inset:0;border-radius:18px}
 .card.zhk:hover h3 a{color:var(--link)}.card.zhk h3 a:focus-visible{outline:0}
 .card.zhk:focus-within{border-color:var(--link)}
-.card.zhk .more{margin-top:auto;padding-top:12px;color:var(--link);font-weight:700;font-size:15px}
+.card.zhk .more{padding-top:8px;color:var(--link);font-weight:700;font-size:15px}
 .card.zhk .more::after{content:" →"}
 .card h3 a{text-decoration:none;color:#fff}.card h3 a:hover{color:var(--link)}
 .card p{color:#cddbe4}
@@ -138,7 +151,7 @@ footer b{color:#fff}footer a{color:#fff}
 }
 @media(min-width:1000px){.cards{grid-template-columns:1fr 1fr 1fr}.cards:has(>.card:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}}
 @media(min-width:760px) and (max-width:1099px){.team{grid-template-columns:1fr}}
-@media(min-width:1000px) and (max-width:1359px){.zhk-list>.card:last-child:nth-child(3n+1){grid-column:1/-1}}
+@media(min-width:1000px) and (max-width:1359px){.zhk-list>.card:last-child:nth-child(3n+1){grid-column:1/-1;flex-direction:row}.zhk-list>.card:last-child:nth-child(3n+1) .pic{flex:0 0 32%}}
 @media(min-width:1000px){
  .menu{display:flex;gap:8px;margin:0 auto}.menu.menu-m{display:none}
  .faq{grid-template-columns:1fr 1fr;column-gap:16px;align-items:start}
