@@ -2,7 +2,7 @@
  "errors": {},
  "zhk": {
   "dom-na-zabvo": {
-   "checked": "22.12.2026",
+   "checked": "27.12.2026",
    "houses": [
     {
      "completion": "2 кв. 2026",
@@ -44,31 +44,31 @@
    "source": "zabvo.priroda.dev"
   },
   "panamasiti": {
-   "checked": "22.12.2026",
+   "checked": "27.12.2026",
    "houses": [
     {
      "completion": "1 кв. 2028",
-     "count": 56,
+     "count": 54,
      "house": "мкр. Северный, д. 69",
      "types": [
       {
        "area_max": 49.0,
        "area_min": 37.6,
-       "count": 35,
+       "count": 32,
        "finishing": [],
        "initial_min": 2461504.0,
-       "monthly_min": null,
+       "monthly_min": 30353.0,
        "price_min": 8461504.0,
        "type": "1-комнатные"
       },
       {
        "area_max": 76.4,
-       "area_min": 64.8,
-       "count": 20,
+       "area_min": 49.0,
+       "count": 21,
        "finishing": [],
-       "initial_min": 3571200.0,
-       "monthly_min": null,
-       "price_min": 12571200.0,
+       "initial_min": 3363410.0,
+       "monthly_min": 30353.0,
+       "price_min": 9363410.0,
        "type": "2-комнатные"
       },
       {
@@ -77,7 +77,7 @@
        "count": 1,
        "finishing": [],
        "initial_min": 9215145.0,
-       "monthly_min": null,
+       "monthly_min": 45529.0,
        "price_min": 18215145.0,
        "type": "3-комнатные"
       }
@@ -97,7 +97,7 @@
    "source": "skejs.ru"
   },
   "romanovsky": {
-   "checked": "22.12.2026",
+   "checked": "27.12.2026",
    "houses": [
     {
      "completion": "3 кв. 2026",
@@ -110,7 +110,7 @@
        "count": 1,
        "finishing": [],
        "initial_min": 4744000.0,
-       "monthly_min": null,
+       "monthly_min": 45529.0,
        "price_min": 13744000.0,
        "type": "Евро-4 (кухня-гостиная и 3 спальни)"
       }
@@ -127,7 +127,7 @@
        "count": 15,
        "finishing": [],
        "initial_min": 1186704.0,
-       "monthly_min": null,
+       "monthly_min": 23864.0,
        "price_min": 5904000.0,
        "type": "1-комнатные"
       },
@@ -137,7 +137,7 @@
        "count": 8,
        "finishing": [],
        "initial_min": 5238200.0,
-       "monthly_min": null,
+       "monthly_min": 30353.0,
        "price_min": 11238200.0,
        "type": "2-комнатные"
       }
@@ -145,7 +145,7 @@
     },
     {
      "completion": "1 кв. 2028",
-     "count": 110,
+     "count": 106,
      "house": "дом №35",
      "types": [
       {
@@ -154,27 +154,27 @@
        "count": 7,
        "finishing": [],
        "initial_min": 1196110.8,
-       "monthly_min": null,
+       "monthly_min": 24053.0,
        "price_min": 5950800.0,
        "type": "Студии"
       },
       {
        "area_max": 49.2,
        "area_min": 35.3,
-       "count": 75,
+       "count": 72,
        "finishing": [],
-       "initial_min": 1241677.5,
-       "monthly_min": null,
-       "price_min": 6177500.0,
+       "initial_min": 1262963.4,
+       "monthly_min": 25397.0,
+       "price_min": 6283400.0,
        "type": "1-комнатные"
       },
       {
        "area_max": 67.9,
        "area_min": 65.6,
-       "count": 20,
+       "count": 19,
        "finishing": [],
        "initial_min": 5088000.0,
-       "monthly_min": null,
+       "monthly_min": 30353.0,
        "price_min": 11088000.0,
        "type": "2-комнатные"
       },
@@ -184,7 +184,7 @@
        "count": 8,
        "finishing": [],
        "initial_min": 4920000.0,
-       "monthly_min": null,
+       "monthly_min": 45529.0,
        "price_min": 13920000.0,
        "type": "3-комнатные"
       }
@@ -192,27 +192,27 @@
     },
     {
      "completion": "3 кв. 2028",
-     "count": 114,
+     "count": 111,
      "house": "дом №24",
      "types": [
       {
        "area_max": 31.3,
        "area_min": 31.3,
-       "count": 13,
+       "count": 12,
        "finishing": [],
        "initial_min": 1100977.5,
-       "monthly_min": null,
+       "monthly_min": 22140.0,
        "price_min": 5477500.0,
        "type": "Студии"
       },
       {
        "area_max": 42.6,
        "area_min": 32.3,
-       "count": 70,
+       "count": 68,
        "finishing": [],
-       "initial_min": 1123167.9,
-       "monthly_min": null,
-       "price_min": 5587900.0,
+       "initial_min": 1136152.5,
+       "monthly_min": 22847.0,
+       "price_min": 5652500.0,
        "type": "1-комнатные"
       },
       {
@@ -221,7 +221,7 @@
        "count": 15,
        "finishing": [],
        "initial_min": 2338600.0,
-       "monthly_min": null,
+       "monthly_min": 30353.0,
        "price_min": 8338600.0,
        "type": "2-комнатные"
       },
@@ -231,7 +231,7 @@
        "count": 16,
        "finishing": [],
        "initial_min": 2858400.0,
-       "monthly_min": null,
+       "monthly_min": 45529.0,
        "price_min": 11858400.0,
        "type": "3-комнатные"
       }
@@ -248,7 +248,7 @@
        "count": 55,
        "finishing": [],
        "initial_min": 1129117.5,
-       "monthly_min": null,
+       "monthly_min": 22705.0,
        "price_min": 5617500.0,
        "type": "1-комнатные"
       },
@@ -258,7 +258,7 @@
        "count": 22,
        "finishing": [],
        "initial_min": 2595600.0,
-       "monthly_min": null,
+       "monthly_min": 30353.0,
        "price_min": 8595600.0,
        "type": "2-комнатные"
       },
@@ -268,7 +268,7 @@
        "count": 2,
        "finishing": [],
        "initial_min": 2454500.0,
-       "monthly_min": null,
+       "monthly_min": 45529.0,
        "price_min": 11454500.0,
        "type": "3-комнатные"
       }
@@ -284,17 +284,17 @@
    "source": "skejs.ru"
   },
   "sensaciya": {
-   "checked": "22.12.2026",
+   "checked": "27.12.2026",
    "houses": [
     {
      "completion": null,
-     "count": 54,
+     "count": 53,
      "house": "корпус 2.1",
      "types": [
       {
        "area_max": 44.53,
        "area_min": 28.95,
-       "count": 33,
+       "count": 32,
        "finishing": [],
        "initial_min": null,
        "monthly_min": null,
@@ -335,7 +335,7 @@
     },
     {
      "completion": null,
-     "count": 44,
+     "count": 43,
      "house": "корпус 2.2-2.3",
      "types": [
       {
@@ -371,11 +371,11 @@
       {
        "area_max": 63.72,
        "area_min": 63.72,
-       "count": 5,
+       "count": 4,
        "finishing": [],
        "initial_min": null,
        "monthly_min": null,
-       "price_min": 12354670.0,
+       "price_min": 12449932.0,
        "type": "Евро-3 (кухня-гостиная и 2 спальни)"
       }
      ]
@@ -457,7 +457,7 @@
      "Совкомбанк"
     ]
    },
-   "checked": "22.12.2026",
+   "checked": "27.12.2026",
    "houses": [
     {
      "completion": "4 кв. 2025",
@@ -561,13 +561,13 @@
     },
     {
      "completion": "4 кв. 2027",
-     "count": 32,
+     "count": 31,
      "house": "дом №5",
      "types": [
       {
        "area_max": 27.1,
        "area_min": 27.1,
-       "count": 5,
+       "count": 4,
        "finishing": [
         "базовая (предчистовая)"
        ],
@@ -604,7 +604,7 @@
     },
     {
      "completion": "4 кв. 2027",
-     "count": 40,
+     "count": 39,
      "house": "дом №6",
      "types": [
       {
@@ -622,7 +622,7 @@
       {
        "area_max": 59.1,
        "area_min": 43.2,
-       "count": 28,
+       "count": 27,
        "finishing": [
         "базовая (предчистовая)"
        ],
@@ -647,13 +647,13 @@
     },
     {
      "completion": "3 кв. 2027",
-     "count": 89,
+     "count": 87,
      "house": "дом №1",
      "types": [
       {
        "area_max": 60.04,
        "area_min": 42.75,
-       "count": 55,
+       "count": 53,
        "finishing": [
         "базовая (предчистовая)",
         "дизайнерский ремонт"
@@ -775,7 +775,7 @@
    "source": "borserebro.ru"
   },
   "solnechny-gorod": {
-   "checked": "22.12.2026",
+   "checked": "27.12.2026",
    "houses": [
     {
      "completion": "4 кв. 2026",
@@ -834,7 +834,7 @@
       {
        "area_max": 40.5,
        "area_min": 22.5,
-       "count": 12,
+       "count": 14,
        "finishing": [
         "предчистовая"
        ],
@@ -846,7 +846,7 @@
       {
        "area_max": 50.8,
        "area_min": 38.3,
-       "count": 96,
+       "count": 95,
        "finishing": [
         "предчистовая"
        ],
@@ -858,7 +858,7 @@
       {
        "area_max": 85.3,
        "area_min": 46.4,
-       "count": 92,
+       "count": 91,
        "finishing": [
         "предчистовая"
        ],
@@ -892,7 +892,7 @@
    "source": "sg.priroda.dev"
   },
   "tayozhny": {
-   "checked": "22.12.2026",
+   "checked": "27.12.2026",
    "houses": [],
    "promos": [],
    "purchase": [
